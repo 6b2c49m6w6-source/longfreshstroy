@@ -1,0 +1,346 @@
+{
+  "ru": {
+    "lang": "ru",
+    "locale": "ru_MD",
+    "meta_title": "Ремонт квартир и ванных под ключ в Кишинёве | LONGFRESH STROY",
+    "meta_desc": "LONGFRESH STROY: ремонт квартир, домов и ванных под ключ в Кишинёве и Молдове. Прозрачная смета, этапная оплата, гарантия по договору. Рассчитайте ориентировочную стоимость.",
+    "nav": [
+      "Услуги",
+      "Проекты",
+      "Процесс",
+      "Стоимость",
+      "Вопросы",
+      "Контакты"
+    ],
+    "badge": "Ремонт под ключ · Кишинёв и Молдова",
+    "hero_title": "Интерьеры, в которых хочется <em>остаться.</em>",
+    "hero_sub": "Ремонт квартир, домов и ванных комнат. Берём на себя организацию работ, материалы и контроль качества, чтобы вы занимались своей жизнью.",
+    "hero_btn": "Рассчитать стоимость",
+    "hero_btn2": "Смотреть проекты",
+    "hero_label": "ТОЧНОСТЬ В ДЕТАЛЯХ",
+    "hero_card_title": "Ваш ремонт. Наша ответственность.",
+    "hero_card_sub": "Договор, этапы работ и понятная смета.",
+    "stats": [
+      [
+        "02",
+        "года гарантии по договору"
+      ],
+      [
+        "01",
+        "ответственный руководитель объекта"
+      ],
+      [
+        "100%",
+        "прозрачность этапов работ"
+      ]
+    ],
+    "mini_eyebrow": "ЧТО МЫ ДЕЛАЕМ",
+    "services_title": "От первого замера до последней детали.",
+    "services_intro": "Подбираем формат ремонта под задачу, состояние помещения и ваш бюджет.",
+    "services": [
+      [
+        "Косметический ремонт",
+        "Обновим стены, потолки и полы без сложной перепланировки.",
+        "от €75/м²",
+        "cosmetic"
+      ],
+      [
+        "Капитальный ремонт",
+        "Демонтаж, инженерные сети, подготовка оснований и чистовая отделка.",
+        "от €150/м²",
+        "capital"
+      ],
+      [
+        "Дизайнерский ремонт",
+        "Сложные узлы, индивидуальные решения и точная реализация проекта.",
+        "от €250/м²",
+        "design"
+      ],
+      [
+        "Ванная под ключ",
+        "Гидроизоляция, плитка, сантехника и аккуратная финишная отделка.",
+        "от €750/м²",
+        "bathroom"
+      ]
+    ],
+    "products_title": "Индивидуальные изделия из керамогранита",
+    "products_intro": "Столешницы, раковины и декоративные элементы по вашим размерам и идеям. Стоимость рассчитываем индивидуально.",
+    "projects_eyebrow": "ПОРТФОЛИО",
+    "projects_title": "Результат говорит за нас.",
+    "projects_intro": "Проекты из существующего портфолио LONGFRESH STROY.",
+    "projects": [
+      [
+        "Дом в два уровня",
+        "130 м² · капитальный ремонт · 115 дней",
+        "project1"
+      ],
+      [
+        "Двухкомнатная квартира",
+        "72 м² · индивидуальный проект · 102 дня",
+        "project2"
+      ],
+      [
+        "Зал ресторана",
+        "70+ м² · авторские декоративные элементы · 10 дней",
+        "project3"
+      ]
+    ],
+    "process_eyebrow": "КАК МЫ РАБОТАЕМ",
+    "process_title": "Предсказуемый процесс. Без хаоса.",
+    "process_intro": "Каждый этап понятен до начала работ. Никаких сюрпризов в конце ремонта.",
+    "process": [
+      [
+        "01",
+        "Обсуждение и замер",
+        "Разбираем задачу и выезжаем на бесплатный замер."
+      ],
+      [
+        "02",
+        "Смета и договор",
+        "Согласовываем состав работ, этапы, сроки и цену."
+      ],
+      [
+        "03",
+        "Ремонт и контроль",
+        "Организуем специалистов, материалы и проверку качества."
+      ],
+      [
+        "04",
+        "Приёмка и гарантия",
+        "Сдаём готовый объект и фиксируем гарантийные обязательства."
+      ]
+    ],
+    "calc_eyebrow": "КАЛЬКУЛЯТОР",
+    "calc_title": "Узнайте порядок стоимости.",
+    "calc_intro": "Выберите тип ремонта и площадь. Это ориентир, не окончательное коммерческое предложение.",
+    "calc_type": "Тип ремонта",
+    "calc_area": "Площадь помещения, м²",
+    "calc_est": "Ориентировочная стоимость работ",
+    "calc_note": "Не включает материалы и дополнительные работы. Точная смета после замера. Цены перенесены из исходного макета и требуют подтверждения перед запуском.",
+    "calc_cta": "Обсудить расчёт",
+    "custom_option": "Индивидуальное изделие: по запросу",
+    "calc_custom": "По индивидуальному запросу",
+    "faq_eyebrow": "FAQ",
+    "faq_title": "Важные вопросы до старта.",
+    "faqs": [
+      [
+        "Сколько длится ремонт?",
+        "Косметический ремонт обычно занимает 2–4 недели, капитальный 2–4 месяца, а ванная под ключ около 3–4 недель. Точные сроки определяем после замера."
+      ],
+      [
+        "Есть ли гарантия?",
+        "На работы заявлена гарантия 2 года по договору. Конкретные условия фиксируются в документах."
+      ],
+      [
+        "Нужен ли большой аванс?",
+        "На текущем макете предусмотрена поэтапная оплата выполненных и принятых работ."
+      ],
+      [
+        "Кто занимается материалами?",
+        "Можем взять на себя подбор, закупку, доставку и подъём материалов, предварительно согласовав всё с вами."
+      ]
+    ],
+    "contact_eyebrow": "НАЧНЁМ С РАЗГОВОРА",
+    "contact_title": "Расскажите о вашем проекте.",
+    "contact_intro": "Оставьте контакты. Мы обсудим задачи, объём работ и договоримся о замере.",
+    "name": "Ваше имя",
+    "phone": "Телефон",
+    "type": "Какой ремонт нужен?",
+    "message": "Коротко о проекте",
+    "submit": "Отправить заявку",
+    "consent": "Отправляя форму, вы соглашаетесь на обработку контактных данных для ответа на запрос.",
+    "call": "Позвонить",
+    "messenger": "Написать в WhatsApp",
+    "worktime": "Пн–Сб · 09:00–19:00",
+    "address": "Кишинёв, Молдова",
+    "footer": "Ремонт с вниманием к деталям.",
+    "priv": "Контактные данные используются только для связи по заявке.",
+    "rights": "Все права защищены.",
+    "lead_name": "Имя",
+    "lead_phone": "Телефон",
+    "lead_type": "Вид ремонта",
+    "lead_message": "Сообщение",
+    "thanks_title": "Заявка отправлена",
+    "thanks_text": "Спасибо! Мы свяжемся с вами по указанным контактам.",
+    "home": "Вернуться на сайт",
+    "form_ph_name": "Как к вам обращаться",
+    "form_ph_phone": "+373 ...",
+    "form_ph_message": "Площадь, район, желаемые сроки...",
+    "select_default": "Выберите вариант",
+    "other": "Нужна консультация",
+    "aria_menu": "Открыть меню",
+    "calc_for": "Предварительный расчёт ремонта"
+  },
+  "ro": {
+    "lang": "ro",
+    "locale": "ro_MD",
+    "meta_title": "Renovări apartamente și băi la cheie în Chișinău | LONGFRESH STROY",
+    "meta_desc": "LONGFRESH STROY: renovări de apartamente, case și băi la cheie în Chișinău și Moldova. Deviz clar, plată pe etape și garanție contractuală. Estimați costul.",
+    "nav": [
+      "Servicii",
+      "Proiecte",
+      "Proces",
+      "Prețuri",
+      "Întrebări",
+      "Contact"
+    ],
+    "badge": "Renovări la cheie · Chișinău și Moldova",
+    "hero_title": "Interioare în care vrei să <em>rămâi.</em>",
+    "hero_sub": "Renovări de apartamente, case și băi. Ne ocupăm de organizarea lucrărilor, materiale și controlul calității, pentru ca dvs. să vă bucurați de timpul liber.",
+    "hero_btn": "Calculează costul",
+    "hero_btn2": "Vezi proiectele",
+    "hero_label": "PRECIZIE ÎN FIECARE DETALIU",
+    "hero_card_title": "Renovarea dvs. Responsabilitatea noastră.",
+    "hero_card_sub": "Contract, etape clare și deviz transparent.",
+    "stats": [
+      [
+        "02",
+        "ani garanție prin contract"
+      ],
+      [
+        "01",
+        "responsabil de șantier"
+      ],
+      [
+        "100%",
+        "transparență pentru fiecare etapă"
+      ]
+    ],
+    "mini_eyebrow": "SERVICII",
+    "services_title": "De la prima măsurătoare la ultimul detaliu.",
+    "services_intro": "Alegem tipul de renovare potrivit în funcție de spațiu, obiective și buget.",
+    "services": [
+      [
+        "Renovare cosmetică",
+        "Împrospătăm pereții, tavanele și pardoselile fără recompartimentări complexe.",
+        "de la €75/m²",
+        "cosmetic"
+      ],
+      [
+        "Renovare capitală",
+        "Demontare, instalații, pregătirea suprafețelor și finisaje complete.",
+        "de la €150/m²",
+        "capital"
+      ],
+      [
+        "Renovare după design",
+        "Detalii complexe, soluții individuale și execuție precisă după proiect.",
+        "de la €250/m²",
+        "design"
+      ],
+      [
+        "Baie la cheie",
+        "Hidroizolație, placări ceramice, instalații sanitare și finisaje atente.",
+        "de la €750/m²",
+        "bathroom"
+      ]
+    ],
+    "products_title": "Produse personalizate din gresie porțelanată",
+    "products_intro": "Blaturi, lavoare și elemente decorative realizate la comandă. Preț calculat individual.",
+    "projects_eyebrow": "PORTOFOLIU",
+    "projects_title": "Rezultatul vorbește de la sine.",
+    "projects_intro": "Proiecte din portofoliul actual LONGFRESH STROY.",
+    "projects": [
+      [
+        "Casă pe două niveluri",
+        "130 m² · renovare capitală · 115 zile",
+        "project1"
+      ],
+      [
+        "Apartament cu două camere",
+        "72 m² · proiect individual · 102 zile",
+        "project2"
+      ],
+      [
+        "Sala unui restaurant",
+        "70+ m² · decor realizat manual · 10 zile",
+        "project3"
+      ]
+    ],
+    "process_eyebrow": "CUM LUCRĂM",
+    "process_title": "Un proces previzibil. Fără haos.",
+    "process_intro": "Fiecare etapă este clară înainte de începerea lucrărilor.",
+    "process": [
+      [
+        "01",
+        "Discuție și măsurătoare",
+        "Clarificăm obiectivele și venim la o măsurătoare gratuită."
+      ],
+      [
+        "02",
+        "Deviz și contract",
+        "Stabilim lucrările, etapele, termenele și costul."
+      ],
+      [
+        "03",
+        "Renovare și control",
+        "Coordonăm echipa, materialele și verificarea calității."
+      ],
+      [
+        "04",
+        "Recepție și garanție",
+        "Predăm lucrarea și consemnăm condițiile garanției."
+      ]
+    ],
+    "calc_eyebrow": "CALCULATOR",
+    "calc_title": "Estimați bugetul renovării.",
+    "calc_intro": "Alegeți tipul de renovare și suprafața. Valoarea este orientativă.",
+    "calc_type": "Tipul renovării",
+    "calc_area": "Suprafața, m²",
+    "calc_est": "Costul estimativ al lucrărilor",
+    "calc_note": "Materialele și lucrările suplimentare nu sunt incluse. Devizul exact se stabilește după măsurătoare. Prețurile provin din macheta inițială și necesită confirmare înainte de lansare.",
+    "calc_cta": "Discută estimarea",
+    "custom_option": "Produs personalizat: la cerere",
+    "calc_custom": "Ofertă individuală",
+    "faq_eyebrow": "ÎNTREBĂRI FRECVENTE",
+    "faq_title": "Ce trebuie să știți înainte de start.",
+    "faqs": [
+      [
+        "Cât durează o renovare?",
+        "Renovarea cosmetică durează de regulă 2–4 săptămâni, cea capitală 2–4 luni, iar o baie la cheie aproximativ 3–4 săptămâni. Termenul exact se stabilește după măsurătoare."
+      ],
+      [
+        "Ce garanție oferiți?",
+        "Pe site este indicată o garanție de 2 ani prin contract. Condițiile concrete se precizează în documente."
+      ],
+      [
+        "Este necesar un avans mare?",
+        "Macheta actuală prevede plata pe etape, după recepția lucrărilor executate."
+      ],
+      [
+        "Cine cumpără materialele?",
+        "Ne putem ocupa de alegerea, achiziția și livrarea materialelor, după coordonarea acestora cu dvs."
+      ]
+    ],
+    "contact_eyebrow": "SĂ DISCUTĂM",
+    "contact_title": "Povestiți-ne despre proiectul dvs.",
+    "contact_intro": "Lăsați-ne datele de contact. Discutăm detaliile și stabilim o măsurătoare.",
+    "name": "Numele dvs.",
+    "phone": "Telefon",
+    "type": "Tipul renovării",
+    "message": "Câteva cuvinte despre proiect",
+    "submit": "Trimite solicitarea",
+    "consent": "Prin trimiterea formularului, acceptați prelucrarea datelor de contact pentru a primi un răspuns.",
+    "call": "Sună",
+    "messenger": "Scrie pe WhatsApp",
+    "worktime": "Lu–Sâ · 09:00–19:00",
+    "address": "Chișinău, Moldova",
+    "footer": "Renovări cu atenție la detalii.",
+    "priv": "Datele de contact sunt folosite exclusiv pentru a răspunde solicitării.",
+    "rights": "Toate drepturile rezervate.",
+    "lead_name": "Nume",
+    "lead_phone": "Telefon",
+    "lead_type": "Tip de renovare",
+    "lead_message": "Mesaj",
+    "thanks_title": "Solicitarea a fost trimisă",
+    "thanks_text": "Vă mulțumim! Vă vom contacta în curând.",
+    "home": "Înapoi la site",
+    "form_ph_name": "Cum vă numiți?",
+    "form_ph_phone": "+373 ...",
+    "form_ph_message": "Suprafața, zona, termenele dorite...",
+    "select_default": "Alegeți o opțiune",
+    "other": "Am nevoie de o consultație",
+    "aria_menu": "Deschide meniul",
+    "calc_for": "Estimarea preliminară a renovării"
+  }
+}

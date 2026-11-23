@@ -1,0 +1,38 @@
+/* LONGFRESH customer support: no remote widget scripts; instant FAQ is local. */
+.lf-dock{position:fixed;bottom:20px;right:20px;z-index:500;display:flex;align-items:center;gap:8px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.2))}
+.lf-dock a,.lf-help-open{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25);width:46px;height:46px;border-radius:50%;font-weight:900;cursor:pointer;text-decoration:none;color:white;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 8px rgba(0,0,0,.1)}
+.lf-dock a:hover,.lf-help-open:hover{transform:translateY(-2px)}
+.lf-dock a:focus-visible,.lf-help-open:focus-visible,.lf-panel button:focus-visible{outline:3px solid #d7a67b;outline-offset:2px}
+.lf-dock .lf-wa{background:#1baf60}.lf-dock .lf-tg{background:#278bc0}.lf-dock .lf-vb{background:#7d4c9e}
+.lf-dock svg{width:24px;height:24px;fill:currentColor}
+.lf-help-open{border:0;border-radius:30px;width:auto;padding:0 18px;gap:9px;background:#a97958;color:#161715;font-size:12px;font-weight:900;letter-spacing:.01em;height:48px}
+.lf-help-open .lf-pulse{width:7px;height:7px;border-radius:50%;background:#255d36;box-shadow:0 0 0 4px rgba(37,93,54,.14)}
+.lf-panel[hidden]{display:none !important}.lf-panel{font-family:Manrope,Arial,sans-serif;position:fixed;right:20px;bottom:82px;width:min(394px,calc(100vw - 28px));height:min(640px,calc(100dvh - 118px));background:#faf9f6;color:#242824;z-index:510;box-shadow:0 18px 70px rgba(6,15,11,.35);border:1px solid #e0d7cc;border-radius:15px;overflow:hidden;display:flex;flex-direction:column}
+.lf-head{background:#171b19;color:#f8f4ef;padding:18px 19px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lf-head strong{font-size:16px;font-weight:850}.lf-head small{display:block;font-size:10px;line-height:1.55;color:#c1c8bf;margin-top:6px}
+.lf-head .lf-head-dot{display:inline-block;background:#6edc98;width:7px;height:7px;border-radius:50%;margin-right:7px}
+.lf-close{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:50%;width:33px;height:33px;flex-shrink:0;font-size:21px;cursor:pointer}
+.lf-log{flex:1;overflow:auto;padding:17px 16px 12px;background:linear-gradient(140deg,#f8f6f1,#eeeae1);display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
+.lf-msg{max-width:91%;border-radius:11px;padding:12px 13px;font-size:12px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.lf-msg.bot{background:white;border:1px solid #e3ddd4;align-self:flex-start;border-top-left-radius:2px}
+.lf-msg.user{background:#b88660;color:#1e1812;align-self:flex-end;border-top-right-radius:2px}
+.lf-choices{display:flex;flex-wrap:wrap;gap:7px;padding:11px 13px;background:#fff;border-top:1px solid #e8e0d8}
+.lf-choices button{background:#f8f6f1;color:#6c4a31;border:1px solid #e3d1bf;border-radius:30px;min-height:34px;padding:6px 11px;font-size:10px;cursor:pointer;font-weight:750}
+.lf-choices button:hover{background:#f0e3d7}
+.lf-form{padding:10px 12px;display:flex;gap:8px;background:#fff;border-top:1px solid #e5e0d9}
+.lf-form input{flex:1;min-width:0;border:1px solid #ddd5cc;padding:11px 12px;border-radius:7px;font-size:12px;color:#242824;background:#faf9f6}
+.lf-form button,.lf-callback button{border:0;background:#b88660;color:#171615;padding:0 16px;font-size:12px;font-weight:850;cursor:pointer;border-radius:7px;min-height:39px}
+.lf-actions{padding:10px 13px;display:flex;flex-wrap:wrap;gap:7px;background:#fff;border-top:1px solid #eae2d8}
+.lf-actions a{font-size:11px;display:inline-flex;align-items:center;gap:5px;border:1px solid #d5c6b5;padding:8px 10px;border-radius:6px;text-decoration:none;color:#5a402e}
+.lf-callback[hidden]{display:none}.lf-callback{padding:12px 14px;background:#fff;border-top:1px solid #e1d7c9;display:grid;gap:8px}
+.lf-callback label{font-size:10px;font-weight:750;color:#554f48}.lf-callback input,.lf-callback textarea{width:100%;padding:9px 11px;border:1px solid #ded5cb;background:#f8f6f2;font-size:12px;border-radius:5px;color:#252727}
+.lf-callback textarea{min-height:58px;resize:vertical}.lf-callback .lf-privacy{font-size:10px;color:#777;line-height:1.5;margin:0}.lf-callback .lf-form-status{font-size:11px;line-height:1.5;margin:0}
+.illustration-note{color:#82827c;font-size:10px;margin:10px 0 0;line-height:1.6}
+@media(max-width:620px){.lf-dock{bottom:13px;right:13px;gap:5px}.lf-dock a{height:37px;width:37px}.lf-dock svg{width:20px;height:20px}.lf-help-open{height:41px;padding:0 12px;font-size:11px}.lf-panel{right:10px;bottom:65px;width:calc(100vw - 20px);height:min(610px,calc(100dvh - 76px))}}
+@media(prefers-reduced-motion:reduce){.lf-msg,.lf-panel,.lf-dock a{transition:none}}
+
+.lf-actions .lf-request-btn{font:inherit;font-size:11px;font-weight:750;color:#5a402e;background:#f2e6d9;border:1px solid #d5c6b5;padding:8px 10px;cursor:pointer;border-radius:6px}
+.lf-panel.is-callback .lf-log,.lf-panel.is-callback .lf-choices,.lf-panel.is-callback .lf-actions,.lf-panel.is-callback .lf-form{display:none}
+.lf-panel.is-callback .lf-callback{display:grid;flex:1;overflow-y:auto;align-content:start;padding:18px 19px;gap:12px}
+.lf-callback .lf-back{width:max-content;background:none;border:0;color:#9a6a4b;font-size:12px;font-weight:800;text-align:left;padding:4px 0;min-height:24px;cursor:pointer}
+.lf-callback[hidden]{display:none!important}
