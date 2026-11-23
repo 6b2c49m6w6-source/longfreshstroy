@@ -36,3 +36,22 @@
 .lf-panel.is-callback .lf-callback{display:grid;flex:1;overflow-y:auto;align-content:start;padding:18px 19px;gap:12px}
 .lf-callback .lf-back{width:max-content;background:none;border:0;color:#9a6a4b;font-size:12px;font-weight:800;text-align:left;padding:4px 0;min-height:24px;cursor:pointer}
 .lf-callback[hidden]{display:none!important}
+
+/* v10: compact, accessible messenger menu. Contacts are one tap away without masking content. */
+.lf-dock{filter:none;gap:9px}
+.lf-dock .lf-social-list[hidden]{display:none!important}
+.lf-dock .lf-social-list{position:absolute;bottom:calc(100% + 12px);left:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:9px;border-radius:28px;background:rgba(39,24,16,.93);border:1px solid rgba(223,178,108,.36);box-shadow:0 10px 35px rgba(20,12,7,.28);backdrop-filter:blur(12px)}
+.lf-dock .lf-social-toggle{height:45px;width:45px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#312014;color:#f3d19a;border:1px solid #cfa465;box-shadow:0 6px 18px rgba(20,12,7,.2);transition:transform .2s,background .2s}
+.lf-dock .lf-social-toggle:hover,.lf-dock .lf-social-toggle[aria-expanded="true"]{background:#563821;transform:translateY(-2px)}
+.lf-dock .lf-social-toggle svg{width:24px;height:24px;fill:none;stroke:currentColor}
+.lf-dock .lf-social-toggle:focus-visible{outline:3px solid #f4d29a;outline-offset:3px}
+.lf-dock .lf-social-list a{width:42px;height:42px;flex-shrink:0}
+.lf-panel{bottom:86px}
+@media(max-width:620px){
+  .lf-dock{bottom:12px;right:12px;gap:7px}
+  .lf-dock .lf-social-toggle{width:41px;height:41px}
+  .lf-dock .lf-social-list{bottom:calc(100% + 8px);padding:7px}
+  .lf-dock .lf-social-list a{width:38px;height:38px}
+  .lf-panel{bottom:68px}
+}
+@media(prefers-reduced-motion:reduce){.lf-dock .lf-social-toggle{transition:none}}

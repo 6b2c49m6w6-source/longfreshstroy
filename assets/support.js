@@ -36,9 +36,14 @@
   // The Telegram number-based link works only when the account permits discovery by phone.
   const widget=document.createElement('div');
   widget.innerHTML=`<div class="lf-dock" id="lf-help">
-    <a class="lf-wa" href="${urls.wa}" title="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">${icon.wa}</a>
-    <a class="lf-tg" href="${urls.tg}" title="Telegram" aria-label="Telegram" target="_blank" rel="noopener noreferrer">${icon.tg}</a>
-    <a class="lf-vb" href="${urls.vb}" title="Viber (app)" aria-label="Viber">${icon.vb}</a>
+    <div class="lf-social-list" id="lf-social-list" hidden>
+      <a class="lf-wa" href="${urls.wa}" title="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">${icon.wa}</a>
+      <a class="lf-tg" href="${urls.tg}" title="Telegram" aria-label="Telegram" target="_blank" rel="noopener noreferrer">${icon.tg}</a>
+      <a class="lf-vb" href="${urls.vb}" title="Viber (app)" aria-label="Viber">${icon.vb}</a>
+    </div>
+    <button id="lf-social-toggle" type="button" class="lf-social-toggle" aria-controls="lf-social-list" aria-expanded="false" aria-label="${l==='ro'?'Deschide mesageria':'Открыть мессенджеры'}" title="${l==='ro'?'Mesagerie':'Мессенджеры'}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 9 9 0 0 1-3.5-.7L4 20l1.7-5A9 9 0 0 1 5 11.5a7.5 7.5 0 0 1 15 0Z"/><path d="M9 11.5h7M9 14.5h4"/></svg>
+    </button>
     <button id="lf-launch" type="button" class="lf-help-open" aria-controls="lf-panel" aria-expanded="false"><span class="lf-pulse"></span>${labels.help}</button>
   </div>
   <aside id="lf-panel" class="lf-panel" role="dialog" aria-modal="false" aria-label="${labels.assistant}" hidden>
@@ -65,12 +70,18 @@
   const form=document.getElementById('lf-request-form');
   const question=document.getElementById('lf-question');
   const status=document.getElementById('lf-form-status');
+  const socialToggle=document.getElementById('lf-social-toggle');
+  const socialList=document.getElementById('lf-social-list');
+  const setSocialOpen=enabled=>{socialList.hidden=!enabled;socialToggle.setAttribute('aria-expanded',String(enabled));};
+  socialToggle.addEventListener('click',()=>{setSocialOpen(socialList.hidden);});
+  document.addEventListener('click',e=>{if(!e.target.closest('#lf-dock') && !e.target.closest('#lf-help'))setSocialOpen(false);});
+  socialList.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setSocialOpen(false)));
   let filled=false;
   const add=(message,who='bot')=>{const bubble=document.createElement('div');bubble.className='lf-msg '+who;bubble.textContent=message;log.appendChild(bubble);log.scrollTop=log.scrollHeight;};
-  const open=(enabled)=>{ panel.hidden=!enabled;launch.setAttribute('aria-expanded',String(enabled)); if(enabled){if(!filled){add(labels.welcome);filled=true;} question.focus();} else launch.focus(); };
+  const open=(enabled)=>{ if(enabled)setSocialOpen(false); panel.hidden=!enabled;launch.setAttribute('aria-expanded',String(enabled)); if(enabled){if(!filled){add(labels.welcome);filled=true;} question.focus();} else launch.focus(); };
   launch.addEventListener('click',()=>open(panel.hidden));
   document.getElementById('lf-close').addEventListener('click',()=>open(false));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!socialList.hidden){setSocialOpen(false);socialToggle.focus();}else if(!panel.hidden)open(false);}});
   document.querySelectorAll('[data-support-open]').forEach(a=>a.addEventListener('click', e=>{e.preventDefault();open(true)}));
   const callbackMode=show=>{form.hidden=!show;panel.classList.toggle('is-callback',show);if(show){form.querySelector('[name="source_url"]').value=location.href;form.querySelector('[name="name"]').focus();}else question.focus();};
   const answer=k=>{add(faq[k]||faq.default);if(k==='consultation')callbackMode(true);};
