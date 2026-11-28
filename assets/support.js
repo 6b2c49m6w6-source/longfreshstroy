@@ -97,13 +97,5 @@
     catch(e){status.textContent=labels.formBad;}
     finally{submit.disabled=false;}
   });
-  // SITE123's 100_ thumbnails can look blurred when stretched. Try an original only after a successful fetch.
-  // Never replace an image with a guessed CDN path before it actually loads.
-  document.querySelectorAll('[data-photo-upgrade="true"]').forEach(el=>{
-    const bg=el.style.backgroundImage;
-    const match=bg.match(/url\(["']?(https:\/\/files\.cdn-files-a\.com\/[^"')]+\/100_[^"')]+)["']?\)/);
-    if(!match)return;
-    const candidate=match[1].replace('/100_','/');
-    const probe=new Image();probe.onload=()=>{if(probe.naturalWidth>=750)el.style.backgroundImage=`url("${candidate}")`;};probe.src=candidate;
-  });
+  // Photo upgrades are handled exclusively by photo-quality.js.
 })();
