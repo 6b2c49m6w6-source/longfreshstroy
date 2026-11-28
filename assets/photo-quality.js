@@ -41,7 +41,7 @@ function enhance(element){
  const desired=Math.min(2200,Math.max(700,Math.round(width*dpr)));
  // Request variants concurrently; use only valid sources with enough real pixels.
  // Avoid multiple background loads per element. Keep the original as fallback.
- Promise.all(options.map(load)).then(found=>{
+ (async()=>{const found=[];for(const url of options){const candidate=await load(url);if(candidate){found.push(candidate);if(candidate.w>=desired&&candidate.h>=250)break;}}return found;})().then(found=>{
    const valid=found.filter(x=>x&&x.w>=400&&x.h>=250);
    if(!valid.length)return;
    const sufficient=valid.filter(x=>x.w>=desired);
@@ -57,7 +57,10 @@ function enhance(element){
  }).catch(()=>{});
 }
 function init(){
-  document.querySelectorAll('[style*="cdn-files-a.com"]').forEach(enhance);
+  const nodes=document.querySelectorAll('[style*="cdn-files-a.com"]');
+  const start=()=>{if(!('IntersectionObserver' in window)){nodes.forEach(enhance);return;}
+  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){observer.unobserve(entry.target);enhance(entry.target);}}},{rootMargin:'200px'});nodes.forEach(el=>observer.observe(el));};
+  if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
 else init();
