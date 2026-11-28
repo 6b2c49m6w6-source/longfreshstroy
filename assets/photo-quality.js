@@ -36,10 +36,10 @@ function enhance(element){
  const src=extractUrl(current);
  if(!src||!picturePattern.test(src))return;
  const options=candidates(src);
- const width=Math.max(element.dataset.lfObservedWidth ? Number(element.dataset.lfObservedWidth) : element.clientWidth||0,300);
+ const width=Math.max(Number(element.dataset.lfObservedWidth)||700,300);
  const dpr=Math.min(window.devicePixelRatio||1,2);
  const desired=Math.min(2200,Math.max(700,Math.round(width*dpr)));
- // Request variants concurrently; use only valid sources with enough real pixels.
+ // Request variants sequentially; use only valid sources with enough real pixels.
  // Avoid multiple background loads per element. Keep the original as fallback.
  (async()=>{const found=[];for(const url of options){const candidate=await load(url);if(candidate){found.push(candidate);if(candidate.w>=desired&&candidate.h>=250)break;}}return found;})().then(found=>{
    const valid=found.filter(x=>x&&x.w>=400&&x.h>=250);
