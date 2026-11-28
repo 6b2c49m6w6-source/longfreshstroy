@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !('IntersectionObserver' in window)) return;
+  if (reduced || window.matchMedia('(max-width: 760px)').matches || !('IntersectionObserver' in window)) return;
   const targets = [
     '.section-head', '.numbers .number', '.calc-card', '.estimate-copy',
     '.contact-info', '.form-panel', '.faq-grid > div:first-child',
