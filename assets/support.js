@@ -77,7 +77,7 @@
   document.addEventListener('click',e=>{if(!e.target.closest('#lf-dock') && !e.target.closest('#lf-help'))setSocialOpen(false);});
   socialList.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setSocialOpen(false)));
   let filled=false;
-  const add=(message,who='bot')=>{const bubble=document.createElement('div');bubble.className='lf-msg '+who;bubble.textContent=message;log.appendChild(bubble);log.scrollTop=log.scrollHeight;};
+  const add=(message,who='bot')=>{const bubble=document.createElement('div');bubble.className='lf-msg '+who;bubble.textContent=message;log.appendChild(bubble);requestAnimationFrame(()=>{log.scrollTo({top:1e9,behavior:'instant'});});};
   const open=(enabled)=>{ if(enabled)setSocialOpen(false); panel.hidden=!enabled;launch.setAttribute('aria-expanded',String(enabled)); if(enabled){if(!filled){add(labels.welcome);filled=true;} question.focus();} else launch.focus(); };
   launch.addEventListener('click',()=>open(panel.hidden));
   document.getElementById('lf-close').addEventListener('click',()=>open(false));
