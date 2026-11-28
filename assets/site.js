@@ -40,7 +40,7 @@
     calcArea.addEventListener('input', render);
     render();
   }
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if ('IntersectionObserver' in window && !window.matchMedia('(max-width: 760px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.body.classList.add('js-animate');
     const observer = new IntersectionObserver((entries) => entries.forEach(entry => {
       if (entry.isIntersecting) {
