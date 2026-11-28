@@ -36,7 +36,7 @@ function enhance(element){
  const src=extractUrl(current);
  if(!src||!picturePattern.test(src))return;
  const options=candidates(src);
- const width=Math.max(element.clientWidth||0,300);
+ const width=Math.max(element.dataset.lfObservedWidth ? Number(element.dataset.lfObservedWidth) : element.clientWidth||0,300);
  const dpr=Math.min(window.devicePixelRatio||1,2);
  const desired=Math.min(2200,Math.max(700,Math.round(width*dpr)));
  // Request variants concurrently; use only valid sources with enough real pixels.
@@ -59,7 +59,7 @@ function enhance(element){
 function init(){
   const nodes=document.querySelectorAll('[style*="cdn-files-a.com"]');
   const start=()=>{if(!('IntersectionObserver' in window)){nodes.forEach(enhance);return;}
-  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){observer.unobserve(entry.target);enhance(entry.target);}}},{rootMargin:'200px'});nodes.forEach(el=>observer.observe(el));};
+  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){observer.unobserve(entry.target);entry.target.dataset.lfObservedWidth=String(entry.boundingClientRect.width);enhance(entry.target);}}},{rootMargin:'200px'});nodes.forEach(el=>observer.observe(el));};
   if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
