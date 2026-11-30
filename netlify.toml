@@ -38,6 +38,41 @@ for filename in ('index.html', 'ro/index.html', 'assets/style.css', 'assets/them
             raise ValueError('Missing inline CSS: ' + filename)
         source = source.replace('</style>', css + '</style>', 1)
     path.write_text(source, encoding='utf-8')
+# Self-host variable font subsets, preserving Google Fonts unicode ranges.
+from urllib.request import Request, urlopen
+from hashlib import sha256
+from html import unescape
+font_dir = Path('assets/fonts')
+font_dir.mkdir(parents=True, exist_ok=True)
+font_url = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Playfair+Display:ital,wght@0,500..600;1,500&display=swap'
+ua = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+def download(url):
+    with urlopen(Request(url, headers={'User-Agent': ua}), timeout=30) as response:
+        return response.read()
+font_css = download(font_url).decode('utf-8')
+urls = set(re.findall(r'url[(](https://fonts[.]gstatic[.]com/[^)]+)[)]', font_css))
+if not urls or 'font-display: swap' not in font_css:
+    raise ValueError('Unexpected Google Fonts response')
+for url in sorted(urls):
+    binary = download(url)
+    if binary[:4] != b'wOF2':
+        raise ValueError('Expected WOFF2 font')
+    name = sha256(binary).hexdigest()[:20] + '.woff2'
+    (font_dir / name).write_bytes(binary)
+    font_css = font_css.replace(url, '/assets/fonts/' + name)
+if 'https://fonts.gstatic.com/' in font_css:
+    raise ValueError('Unexpected remote font reference')
+for path in Path('.').rglob('index.html'):
+    if any(part.startswith('.') or part == 'node_modules' for part in path.parts):
+        continue
+    source = path.read_text(encoding='utf-8')
+    if 'fonts.googleapis.com/css2?' not in source:
+        continue
+    source = re.sub(r'<noscript>\\s*<link\\b[^>]*fonts[.]googleapis[.]com/css2[^>]*>\\s*</noscript>', '', source, flags=re.I)
+    source = re.sub(r'<link\\b[^>]*https://fonts[.](?:googleapis|gstatic)[.]com[^>]*>', '', source, flags=re.I)
+    source = source.replace('</head>', '<style id="lf-local-fonts">' + font_css + '</style></head>', 1)
+    path.write_text(source, encoding='utf-8')
+
 PY
 """
 
@@ -56,3 +91,13 @@ PY
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/images/hero-mobile-v2.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
