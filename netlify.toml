@@ -1,3 +1,4 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
 [build]
   publish = "."
   command = """
@@ -98,6 +99,59 @@ for loc in ('https://longfreshstroy.md/prices/', 'https://longfreshstroy.md/ro/p
     if '<loc>' + loc + '</loc>' not in xml:
         entry = '<url><loc>' + loc + '</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="ru-MD" href="https://longfreshstroy.md/prices/" /><xhtml:link rel="alternate" hreflang="ro-MD" href="https://longfreshstroy.md/ro/prices/" /></url>'
         xml = xml.replace('</urlset>', entry + '</urlset>')
+sitemap.write_text(xml, encoding='utf-8')
+
+
+# Generate four localized property-type landing pages using existing pricing layout.
+import json
+from html import escape
+catalog = json.loads("{\"ru\":[{\"slug\":\"new-build\",\"title\":\"Ремонт квартир в новостройках Кишинёва\",\"label\":\"Ремонт новостроек\",\"desc\":\"Ремонт квартиры в новостройке под ключ в Кишинёве: подготовка, коммуникации, отделка и индивидуальная смета после замера.\",\"intro\":\"Квартира в новостройке требует оценки состояния от застройщика. LONGFRESH STROY помогает спланировать ремонт от подготовки поверхностей до чистовой отделки по согласованной смете.\",\"steps\":[[\"Осмотр квартиры\",\"Проверяем состояние стен, пола, потолка и существующих коммуникаций.\"],[\"Подготовка и инженерные работы\",\"Согласовываем план розеток, освещения, сантехники и необходимые работы по основаниям.\"],[\"Чистовая отделка\",\"Выполняем согласованную отделку стен, потолков и полов.\"],[\"Приёмка\",\"Проверяем результат по согласованному перечню работ.\"]],\"budget\":\"Бюджет зависит от того, передана ли квартира без отделки, с черновой подготовкой или с готовыми коммуникациями. Например, ориентир по ставке капитального ремонта для 60 м² составляет €9 000 за работы. Материалы и дополнительные работы не включены.\",\"faq\":[[\"С чего начать ремонт новостройки?\",\"С осмотра помещения и согласования объёма работ, планировки и инженерных решений.\"],[\"Можно ли рассчитать стоимость заранее?\",\"Калькулятор даёт предварительный ориентир. Точная смета составляется после замера.\"]]},{\"slug\":\"house\",\"title\":\"Ремонт частных домов под ключ в Кишинёве\",\"label\":\"Ремонт частных домов\",\"desc\":\"Внутренний ремонт частных домов в Кишинёве: подготовка помещений, коммуникации, отделка и расчёт стоимости после осмотра.\",\"intro\":\"Ремонт дома планируем с учётом состояния помещений, этажности, инженерных систем и выбранных материалов. Согласовываем объём внутренней отделки и последовательность работ до начала ремонта.\",\"steps\":[[\"Осмотр дома\",\"Оцениваем помещения, основания и доступные инженерные коммуникации.\"],[\"Согласование сметы\",\"Определяем перечень работ по комнатам и этажам, материалы и очередность.\"],[\"Подготовка и отделка\",\"Выполняем согласованные работы по стенам, потолкам, полам и коммуникациям.\"],[\"Приёмка\",\"Проверяем выполненные работы по согласованной смете.\"]],\"budget\":\"Для предварительного расчёта можно использовать действующие ставки ремонта. Например, 100 м² по ставке капитального ремонта €150/м² дают ориентир €15 000 за работы. Материалы и дополнительные работы не включены. Стоимость дома рассчитывается индивидуально.\",\"faq\":[[\"Можно ли ремонтировать дом поэтапно?\",\"Очередность работ и разделение на этапы согласовываем после осмотра.\"],[\"Включены ли наружные работы?\",\"Указанные ставки относятся к внутреннему ремонту. Другие работы необходимо отдельно согласовать.\"]]}],\"ro\":[{\"slug\":\"new-build\",\"title\":\"Renovare apartamente noi în Chișinău\",\"label\":\"Renovare apartamente noi\",\"desc\":\"Renovare la cheie pentru apartamente noi în Chișinău: pregătire, instalații, finisaje și deviz individual după măsurătoare.\",\"intro\":\"Starea apartamentului predat de dezvoltator determină volumul lucrărilor. LONGFRESH STROY planifică renovarea de la pregătirea suprafețelor până la finisaje, conform devizului convenit.\",\"steps\":[[\"Evaluarea apartamentului\",\"Verificăm pereții, pardoselile, tavanele și instalațiile existente.\"],[\"Pregătire și instalații\",\"Convenim pozițiile prizelor, iluminatul, instalațiile sanitare și lucrările de pregătire.\"],[\"Finisaje interioare\",\"Executăm finisajele convenite pentru pereți, tavane și pardoseli.\"],[\"Recepție\",\"Verificăm rezultatul conform listei de lucrări convenite.\"]],\"budget\":\"Bugetul depinde de starea apartamentului predat. Pentru 60 m², la tariful orientativ al renovării capitale, manopera este estimată la €9 000. Materialele și lucrările suplimentare nu sunt incluse.\",\"faq\":[[\"Cu ce începe renovarea?\",\"Cu evaluarea locuinței și stabilirea volumului lucrărilor și a soluțiilor tehnice.\"],[\"Pot estima costul în avans?\",\"Calculatorul oferă o estimare orientativă. Devizul final se stabilește după măsurătoare.\"]]},{\"slug\":\"house\",\"title\":\"Renovare case la cheie în Chișinău\",\"label\":\"Renovare case\",\"desc\":\"Renovări interioare pentru case în Chișinău: pregătirea încăperilor, instalații, finisaje și deviz după evaluarea obiectului.\",\"intro\":\"Planificăm renovarea casei în funcție de starea încăperilor, numărul de niveluri, instalații și materialele alese. Stabilim lucrările interioare și succesiunea lor înainte de începerea proiectului.\",\"steps\":[[\"Evaluarea casei\",\"Analizăm încăperile, suprafețele și instalațiile accesibile.\"],[\"Deviz și planificare\",\"Convenim lucrările pe camere și niveluri, materialele și ordinea etapelor.\"],[\"Pregătire și finisare\",\"Executăm lucrările convenite pentru pereți, tavane, pardoseli și instalații.\"],[\"Recepție\",\"Verificăm lucrările conform devizului convenit.\"]],\"budget\":\"Pentru 100 m², tariful orientativ de renovare capitală de €150/m² înseamnă €15 000 pentru manoperă. Materialele și lucrările suplimentare nu sunt incluse. Costul final al renovării casei se calculează individual.\",\"faq\":[[\"Se poate renova casa pe etape?\",\"Ordinea și împărțirea lucrărilor pe etape se stabilesc după evaluare.\"],[\"Sunt incluse lucrările exterioare?\",\"Tarifele prezentate se referă la renovări interioare. Alte lucrări se discută separat.\"]]}]}")
+domain = 'https://longfreshstroy.md'
+for lang, entries in catalog.items():
+    ro = lang == 'ro'
+    prefix = '/ro/' if ro else '/'
+    other = '/' if ro else '/ro/'
+    base = Path(prefix.lstrip('/') + 'prices/index.html')
+    template = base.read_text(encoding='utf-8')
+    links = '<section class="section section-light"><div class="wrap"><h2>' + ('Renovări după tipul locuinței' if ro else 'Ремонт по типу жилья') + '</h2><div class="price-tiles">'
+    for entry in entries:
+        slug = entry['slug']
+        route = prefix + 'services/' + slug + '/'
+        alt_route = other + 'services/' + slug + '/'
+        url = domain + route
+        alt_url = domain + alt_route
+        title = entry['title'] + ' | LONGFRESH STROY'
+        page = template.replace(domain + prefix + 'prices/', url).replace(domain + other + 'prices/', alt_url)
+        page = re.sub('<title>.*?</title>', '<title>' + escape(title) + '</title>', page, count=1)
+        for attr, name, value in [('name','description',entry['desc']),('property','og:title',title),('property','og:description',entry['desc'])]:
+            pattern = '<meta ' + attr + '="' + name + '" content="[^"]*">'
+            page = re.sub(pattern, lambda m: '<meta ' + attr + '="' + name + '" content="' + escape(value, quote=True) + '">', page, count=1)
+        page = page.replace('href="' + other + 'prices/"', 'href="' + alt_route + '"')
+        start = page.index('<main>')
+        end = page.index('</main>')
+        calc = re.search(r'<section[^>]*id="estimate">.*?</section>', page, flags=re.S)
+        if not calc:
+            raise ValueError('Missing calculator on new page')
+        steps = ''.join('<article class="price-tile"><h3>' + escape(h) + '</h3><p>' + escape(p) + '</p></article>' for h,p in entry['steps'])
+        faqs = ''.join('<details class="faq-item"><summary>' + escape(q) + '</summary><p>' + escape(ans) + '</p></details>' for q,ans in entry['faq'])
+        main = '<main><section class="pricing-hero"><div class="wrap"><a href="' + prefix + '">' + ('Acasă' if ro else 'Главная') + '</a><h1>' + escape(entry['title']) + '</h1><p>' + escape(entry['intro']) + '</p><a class="btn btn-copper" href="#estimate">' + ('Calculează costul' if ro else 'Рассчитать стоимость') + '</a></div></section><section class="section section-light"><div class="wrap"><h2>' + ('Etapele renovării' if ro else 'Этапы ремонта') + '</h2><div class="price-tiles">' + steps + '</div></div></section><section class="section section-warm"><div class="wrap price-note"><h2>' + ('Costul renovării' if ro else 'Стоимость ремонта') + '</h2><p>' + escape(entry['budget']) + '</p><p><a class="text-link" href="' + prefix + 'prices/">' + ('Toate tarifele' if ro else 'Все цены на ремонт') + '</a></p></div></section>' + calc.group(0) + '<section class="section section-warm"><div class="wrap price-note"><h2>' + ('Întrebări frecvente' if ro else 'Частые вопросы') + '</h2>' + faqs + '<p><a class="btn btn-copper" href="' + prefix + '#contact">' + ('Solicită un deviz' if ro else 'Запросить смету') + '</a></p></div></section>'
+        page = page[:start] + main + page[end:]
+        out = Path(route.lstrip('/') + 'index.html')
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page, encoding='utf-8')
+        links += '<article class="price-tile"><h3><a href="' + route + '">' + escape(entry['label']) + '</a></h3><p>' + escape(entry['desc']) + '</p></article>'
+        if '<loc>' + url + '</loc>' not in xml:
+            ru_url = domain + '/services/' + slug + '/'
+            ro_url = domain + '/ro/services/' + slug + '/'
+            item = '<url><loc>' + url + '</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="ru-MD" href="' + ru_url + '" /><xhtml:link rel="alternate" hreflang="ro-MD" href="' + ro_url + '" /></url>'
+            xml = xml.replace('</urlset>', item + '</urlset>')
+    links += '</div></div></section>'
+    base.write_text(template.replace('</main>', links + '</main>', 1), encoding='utf-8')
+    home = Path(prefix.lstrip('/') + 'index.html')
+    home_html = home.read_text(encoding='utf-8')
+    simple = '<section class="section section-light"><div class="wrap"><h2>' + ('Renovări după tipul locuinței' if ro else 'Ремонт по типу жилья') + '</h2><p>' + ' · '.join('<a class="text-link" href="' + prefix + 'services/' + e['slug'] + '/">' + escape(e['label']) + '</a>' for e in entries) + '</p></div></section>'
+    home_html = home_html.replace('</main>', simple + '</main>', 1)
+    home.write_text(home_html, encoding='utf-8')
 sitemap.write_text(xml, encoding='utf-8')
 
 # Self-host variable font subsets, preserving Google Fonts unicode ranges.
