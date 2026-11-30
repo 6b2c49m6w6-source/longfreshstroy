@@ -1,5 +1,35 @@
 [build]
   publish = "."
+  command = """
+set -eu
+mkdir -p assets/images
+curl --fail --location --retry 3 --connect-timeout 15 --max-time 90 'https://images.unsplash.com/photo-1723470917983-1862ee0a6cca?fit=crop&w=1000&q=75&fm=webp' -o assets/images/hero-mobile.webp
+curl --fail --location --retry 3 --connect-timeout 15 --max-time 90 'https://images.unsplash.com/photo-1723470917983-1862ee0a6cca?fit=crop&w=2200&q=85&fm=webp' -o assets/images/hero-desktop.webp
+python3 - <<'PY'
+from pathlib import Path
+import re
+for filename in ('hero-mobile.webp', 'hero-desktop.webp'):
+    data = (Path('assets/images') / filename).read_bytes()
+    if len(data) < 1024 or data[:4] != b'RIFF' or data[8:12] != b'WEBP':
+        raise ValueError('Invalid hero image: ' + filename)
+base = 'https://images.unsplash.com/photo-1723470917983-1862ee0a6cca'
+for filename in ('index.html', 'ro/index.html', 'assets/style.css', 'assets/theme-v7.css'):
+    path = Path(filename)
+    source = path.read_text(encoding='utf-8')
+    for width, quality, name in ((1000, 75, 'mobile'), (2200, 85, 'desktop')):
+        query = f'?auto=format&fit=crop&w={width}&q={quality}'
+        for url in (base + query, base + query.replace('&', '&amp;')):
+            source = source.replace(url, f'/assets/images/hero-{name}.webp')
+    if filename.endswith('.html'):
+        pattern = r'<link rel="preload" as="image"[^>]*href="/assets/images/hero-[^"]+"[^>]*/>'
+        preloads = re.findall(pattern, source)
+        if len(preloads) != 2:
+            raise ValueError('Expected two hero preloads: ' + filename)
+        source = re.sub(pattern, '', source)
+        source = source.replace('<head>', '<head>' + ''.join(preloads), 1)
+    path.write_text(source, encoding='utf-8')
+PY
+"""
 
 [[redirects]]
   from = "/ru"
