@@ -256,3 +256,7 @@ footer {background:#160d09;color:#f5e6cf;}
 #services .illustration-note{color:#49382b;background:#f8f3eb;opacity:1;}
 #services .section-head>p{color:#594737;}
 #services .eyebrow{color:#79501f;}
+
+/* contrast fixes (accessibility) */
+.detail-asterisk,.detail-card-index{color:#80551c}
+.service-nav-inner>a:hover,.service-nav-inner>a.current{color:#6e4815}
