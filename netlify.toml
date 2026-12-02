@@ -209,8 +209,9 @@ for path in Path('.').rglob('index.html'):
     source = path.read_text(encoding='utf-8')
     if 'lf-local-fonts' not in source or 'rel="preload" as="font"' in source:
         continue
-    subsets = ['latin', 'latin-ext'] if '<html lang="ro"' in source else ['cyrillic', 'latin']
-    links = ''.join('<link rel="preload" as="font" type="font/woff2" crossorigin href="' + faces[(fam, sub)] + '">' for fam in ('manrope', 'playfair') for sub in subsets if (fam, sub) in faces)
+    ro_page = '<html lang="ro"' in source
+    wanted = [('manrope', 'latin'), ('manrope', 'latin-ext'), ('playfair', 'latin')] if ro_page else [('manrope', 'cyrillic'), ('manrope', 'latin'), ('playfair', 'cyrillic')]
+    links = ''.join('<link rel="preload" as="font" type="font/woff2" crossorigin href="' + faces[key] + '">' for key in wanted if key in faces)
     source = source.replace('<head>', '<head>' + links, 1)
     path.write_text(source, encoding='utf-8')
 
