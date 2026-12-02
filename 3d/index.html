@@ -68,6 +68,15 @@ button,a{font:inherit;color:inherit}button{all:unset;cursor:pointer;font:inherit
 @media (max-width:1100px){.cta .s{display:inline}.more{display:none}}
 @media (max-width:819px),(orientation:portrait) and (max-width:1100px){.cap{bottom:calc(150px + var(--sab))}.cap h1{font-size:clamp(38px,12vw,82px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* тёмный пол «асфальт»: светлый текст и кнопки над полом */
+.cap h1{color:#F6EEDF;text-shadow:0 2px 22px rgba(0,0,0,.35)}
+.row p{color:rgba(246,238,223,.88);text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.cap .k,.cnt{text-shadow:0 0 8px rgba(18,16,14,.85),0 0 18px rgba(18,16,14,.55)}
+.cnt small{color:rgba(246,238,223,.82)}
+.arrows button{color:#F6EEDF;background:rgba(22,20,18,.28)}
+.tg{border-color:rgba(246,238,223,.35);background:rgba(22,20,18,.28);color:#F6EEDF}
+.listing .tg{border-color:var(--line);background:none;color:inherit}
+.listing .tg .on,.tg .on{color:#1E130E}
 </style></head><body>
 <main id="g"></main><div id="veil"></div>
 <header class="nav"><a class="logo" href="/" aria-label="LONGFRESH STROY — главная"><i><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M6 10v10h12V10M12 20v-7"/></svg></i><div><b>LONGFRESH</b><small>STROY</small></div></a>
@@ -156,6 +165,12 @@ function tiles(seed){const S=1024,c=document.createElement('canvas'),b=document.
   x.restore()}
  x.fillStyle='#B8A583';y.fillStyle='#000';for(const p of[0,510,S-3])for(const[a,bb,w,h]of[[p,0,3,S],[0,p,S,3]]){x.fillRect(a,bb,w,h);y.fillRect(a,bb,w,h)}
  return[c,b]}
+function asphalt(seed){const S=1024,c=document.createElement('canvas'),b=document.createElement('canvas');c.width=c.height=b.width=b.height=S;const x=c.getContext('2d'),y=b.getContext('2d'),rnd=mb(seed);
+ x.fillStyle='#3d3e40';x.fillRect(0,0,S,S);y.fillStyle='#808080';y.fillRect(0,0,S,S);
+ for(let n=0;n<140;n++){const px=rnd()*S,py=rnd()*S,r=40+rnd()*160,g=x.createRadialGradient(px,py,0,px,py,r),v=rnd()<.5?'30,31,33':'82,82,84';g.addColorStop(0,'rgba('+v+','+(.05+rnd()*.08)+')');g.addColorStop(1,'rgba('+v+',0)');x.fillStyle=g;x.fillRect(px-r,py-r,2*r,2*r)}
+ for(let n=0;n<90000;n++){const px=rnd()*S,py=rnd()*S,sz=rnd()<.9?1+rnd()*1.6:2+rnd()*2.6,t=rnd();let col;if(t<.45){const k=18+rnd()*30|0;col=k+','+k+','+(k+2)}else if(t<.9){const k=88+rnd()*60|0;col=k+','+k+','+(k-3)}else{const k=150+rnd()*70|0;col=k+','+(k-6)+','+(k-14)}
+  x.fillStyle='rgba('+col+','+(.35+rnd()*.5)+')';x.fillRect(px,py,sz,sz);y.fillStyle=t<.45?'rgba(0,0,0,.6)':'rgba(255,255,255,.6)';y.fillRect(px,py,sz,sz)}
+ return[c,b]}
 function build(){
  const MA=rd.capabilities.getMaxAnisotropy(),[tc,tb]=tiles(3);
  const surf=(rx,ry,o)=>{const m=new THREE.CanvasTexture(tc),b=new THREE.CanvasTexture(tb);[m,b].forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=MA});m.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial(Object.assign({map:m,bumpMap:b,bumpScale:1.5},o))};
@@ -167,7 +182,8 @@ function build(){
  const mir=m=>{const o=m.clone();o.position.y=-m.position.y;o.scale.y=-1;sc.add(o)};
  const ow=new THREE.Mesh(new THREE.CylinderGeometry(R,R,H,160,1,true),surf(R*T/2.4,H/2.4,{roughness:.32,envMapIntensity:.9,side:THREE.BackSide}));ow.position.y=H/2;sc.add(ow);mir(ow);
  const pil=new THREE.Mesh(new THREE.CylinderGeometry(RIN,RIN,H,120,1,true),surf(RIN*T/2.4,H/2.4,{roughness:.32,envMapIntensity:.9}));pil.position.y=H/2;sc.add(pil);mir(pil);
- const fl=new THREE.Mesh(new THREE.CircleGeometry(R,160),surf(2*R/2.4,2*R/2.4,{roughness:.1,envMapIntensity:1.25,transparent:true,opacity:.8}));fl.rotation.x=-Math.PI/2;sc.add(fl);
+ const [ac,ab]=asphalt(7),am=new THREE.CanvasTexture(ac),abm=new THREE.CanvasTexture(ab);[am,abm].forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2*R/3,2*R/3);t.anisotropy=MA});am.colorSpace=THREE.SRGBColorSpace;
+ const fl=new THREE.Mesh(new THREE.CircleGeometry(R,160),new THREE.MeshStandardMaterial({map:am,bumpMap:abm,bumpScale:2.2,roughness:.62,envMapIntensity:.55,transparent:true,opacity:.9}));fl.rotation.x=-Math.PI/2;sc.add(fl);
  const ce=new THREE.Mesh(new THREE.CircleGeometry(R,160),surf(2*R/2.4,2*R/2.4,{roughness:.45,side:THREE.BackSide}));ce.rotation.x=-Math.PI/2;ce.position.y=H;sc.add(ce);
  const lt=new THREE.MeshBasicMaterial({color:0xfff1d6,toneMapped:false}),gm=new THREE.MeshStandardMaterial({color:0xC9A25B,metalness:.95,roughness:.28});
  const cove=new THREE.Mesh(new THREE.RingGeometry(14.6,15.6,160),lt);cove.rotation.x=Math.PI/2;cove.position.y=H-.02;sc.add(cove);
