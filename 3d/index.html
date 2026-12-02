@@ -90,9 +90,37 @@ button,a{font:inherit;color:inherit}button{all:unset;cursor:pointer;font:inherit
  <label>Площадь, м²<input id="ar" type="number" min="5" max="1000" value="50"></label><div id="co"></div><small>Ориентир без материалов. Точная смета — после замера.</small></div>
  <a class="buy" id="wa" href="https://wa.me/37369336522" target="_blank" rel="noopener">Обсудить в WhatsApp ↗</a><a class="tel" href="tel:+37369336522">Позвонить +373 69 33 65 22</a></aside>
 <script>
+// ---- язык (?lang=ro) и режим заставки (?intro=1 внутри iframe главной)
+const Q=new URLSearchParams(location.search),RO=Q.get('lang')==='ro',INTRO=Q.get('intro')==='1'&&window.top!==window;
+const TR={'3D-тур':'Tur 3D','Галерея':'Galerie','Как мы работаем':'Cum lucrăm','Контакты':'Contact','Рассчитать ремонт':'Calculează renovarea','Расчёт':'Calcul',
+'Виртуальная галерея проектов':'Galerie virtuală de proiecte','Скролл или свайп — идти по коридору':'Derulați sau glisați — mergeți pe coridor','Нажмите на интерьер, чтобы рассмотреть':'Atingeți un interior pentru a-l vedea',
+'Точность в деталях':'Precizie în detalii','Ремонт':'Renovare','под ключ.':'la cheie.','Изучите примеры интерьеров. Двигайтесь по галерее, выбирайте пространство и вдохновляйтесь результатом.':'Explorați exemple de interioare. Parcurgeți galeria, alegeți spațiul și inspirați-vă din rezultat.',
+'Смотреть все 4 интерьера ↗':'Vezi toate cele 4 interioare ↗','Список':'Listă','Тип ремонта':'Tipul renovării','Косметический — от €75/м²':'Cosmetică — de la €75/m²','Капитальный — от €150/м²':'Capitală — de la €150/m²','Дизайнерский — от €250/м²':'După design — de la €250/m²','Ванная под ключ — от €750/м²':'Baie la cheie — de la €750/m²',
+'Площадь, м²':'Suprafața, m²','Ориентир без материалов. Точная смета — после замера.':'Orientativ, fără materiale. Devizul exact — după măsurători.','Обсудить в WhatsApp ↗':'Discutați pe WhatsApp ↗','Позвонить +373 69 33 65 22':'Sunați +373 69 33 65 22',
+'Нажмите на интерьер — откроются детали':'Atingeți interiorul — se deschid detaliile','Esc или клик мимо — шаг назад':'Esc sau clic alături — un pas înapoi','Предварительный расчёт':'Calcul preliminar',
+'Здравствуйте! Хочу такой же ремонт: ':'Bună ziua! Vreau o renovare la fel: ','Здравствуйте! Хочу рассчитать ремонт':'Bună ziua! Aș dori un calcul pentru renovare','Пример интерьера':'Exemplu de interior',
+'Гостиная':'Living','Столовая':'Sufragerie','Спальня':'Dormitor','Спальня с мягким изголовьем':'Dormitor cu tăblie tapițată',
+'Мягкая зона отдыха, глубокие тона и тёплая подсветка.':'Zonă de relaxare confortabilă, tonuri profunde și iluminare caldă.','Обеденная зона с большим столом и светом над ним.':'Zonă de luat masa cu o masă mare și lumină deasupra.',
+'Спокойная спальня с подсветкой, плотными шторами и текстилем.':'Dormitor liniștit cu iluminare ambientală, draperii groase și textile.','Тёплый свет у изголовья и глубокие фактуры.':'Lumină caldă la tăblie și texturi bogate.',
+'Перейти на сайт':'Intră pe site'};
+const L=t=>RO&&TR[t]||t;
+(function(){const $=q=>document.querySelector(q);
+ if(RO){document.documentElement.lang='ro';document.title='LONGFRESH STROY — galerie virtuală de renovări';
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&TR[t])n.nodeValue=n.nodeValue.replace(t,TR[t])}
+  document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(h==='/')a.setAttribute('href','/ro/');else if(h.startsWith('/#'))a.setAttribute('href','/ro'+h)});
+  const ru=document.querySelector('.ru');ru.textContent='RU';ru.setAttribute('href','/3d/');
+  $('#prev').setAttribute('aria-label','Înapoi');$('#next').setAttribute('aria-label','Înainte');$('#pc').setAttribute('aria-label','Închide')}
+ if(INTRO){document.querySelectorAll('a[href]').forEach(a=>{if(!a.href.startsWith('tel:'))a.target='_top'});
+  const b=$('#ncalc');b.innerHTML='<span>'+L('Перейти на сайт')+'</span><em class="s">'+L('Перейти на сайт')+'</em> →';b.id='nenter';b.classList.add('enter');
+  b.onclick=()=>parent.postMessage('lf-intro-close',location.origin);
+  const ru=document.querySelector('.ru');if(ru)ru.style.display='none'}
+})();
+</script>
+<script>
 // PHOTOS: примеры интерьеров (не портфолио); замените на фото реальных работ.
 const PHOTOS=['/3d/img/living.jpg','/3d/img/dining.jpg','/3d/img/bedroom.jpg','/3d/img/bedroom-headboard.jpg'];
-const IT=[{n:'Гостиная',m:'Пример интерьера',d:'Мягкая зона отдыха, глубокие тона и тёплая подсветка.',t:0},{n:'Столовая',m:'Пример интерьера',d:'Обеденная зона с большим столом и светом над ним.',t:0},{n:'Спальня',m:'Пример интерьера',d:'Спокойная спальня с подсветкой, плотными шторами и текстилем.',t:0},{n:'Спальня с мягким изголовьем',m:'Пример интерьера',d:'Тёплый свет у изголовья и глубокие фактуры.',t:0}];
+const IT0=[{n:'Гостиная',m:'Пример интерьера',d:'Мягкая зона отдыха, глубокие тона и тёплая подсветка.',t:0},{n:'Столовая',m:'Пример интерьера',d:'Обеденная зона с большим столом и светом над ним.',t:0},{n:'Спальня',m:'Пример интерьера',d:'Спокойная спальня с подсветкой, плотными шторами и текстилем.',t:0},{n:'Спальня с мягким изголовьем',m:'Пример интерьера',d:'Тёплый свет у изголовья и глубокие фактуры.',t:0}];
+const IT=IT0.map(o=>({...o,n:L(o.n),m:L(o.m),d:L(o.d)}));
 const N=IT.length,$=s=>document.querySelector(s),T=Math.PI*2,R=18,RIN=12.2,H=6.2,PY=1.95,SN=36,STEP=T/SN;
 const P=()=>innerWidth<innerHeight,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,pad=n=>String(n).padStart(2,'0');
 const rd=new THREE.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.outputColorSpace=THREE.SRGBColorSpace;$('#g').appendChild(rd.domElement);
@@ -173,13 +201,13 @@ function apply(p){const c=Math.cos(p.th),s=Math.sin(p.th),cy=Math.cos(p.yaw),sy=
 function fpose(sl){let a=sl.a;a+=T*Math.round((cur.th-a)/T);const d=P()?4.5:3.6;return sl.out?{th:a,r:R-d,yaw:Math.PI/2,y:PY,pitch:0}:{th:a,r:RIN+d,yaw:-Math.PI/2,y:PY,pitch:0}}
 const e4=t=>1-Math.pow(1-t,4),e2=t=>1-(1-t)*(1-t),e3=t=>1-Math.pow(1-t,3);
 function glide(to,done){gl={from:{...cur},to,t0:performance.now(),done}}
-function hint(f){$('#h1').textContent=f?'Нажмите на интерьер — откроются детали':'Скролл или свайп — идти по коридору';$('#h2').textContent=f?'Esc или клик мимо — шаг назад':'Нажмите на интерьер, чтобы рассмотреть'}
+function hint(f){$('#h1').textContent=L(f?'Нажмите на интерьер — откроются детали':'Скролл или свайп — идти по коридору');$('#h2').textContent=L(f?'Esc или клик мимо — шаг назад':'Нажмите на интерьер, чтобы рассмотреть')}
 function openF(i){focus=i;mode='focus';glide(fpose(slots[i]));hint(true)}
 function back(){if(mode!=='focus')return;closeP();mode='walk';focus=-1;tg=cur.th;hint(false);glide(W(cur.th),()=>{th=tg=cur.th})}
 function showP(){$('#panel').classList.add('o')}function closeP(){$('#panel').classList.remove('o')}
-function openItem(i){const s=IT[i];$('#calc').style.display='none';$('#pn').textContent=s.n;$('#ps').textContent=s.m;$('#pd').textContent=s.d;$('#pd').style.display='';$('#wa').href='https://wa.me/37369336522?text='+encodeURIComponent('Здравствуйте! Хочу такой же ремонт: '+s.n);showP()}
-function calc(){const v=+$('#ty').value*Math.max(0,+$('#ar').value||0);$('#co').textContent='≈ € '+Math.round(v).toLocaleString('ru-RU')}
-function openCalc(){$('#pn').textContent='Рассчитать ремонт';$('#ps').textContent='Предварительный расчёт';$('#pd').style.display='none';$('#calc').style.display='grid';calc();$('#wa').href='https://wa.me/37369336522?text='+encodeURIComponent('Здравствуйте! Хочу рассчитать ремонт');showP()}
+function openItem(i){const s=IT[i];$('#calc').style.display='none';$('#pn').textContent=s.n;$('#ps').textContent=s.m;$('#pd').textContent=s.d;$('#pd').style.display='';$('#wa').href='https://wa.me/37369336522?text='+encodeURIComponent(L('Здравствуйте! Хочу такой же ремонт: ')+s.n);showP()}
+function calc(){const v=+$('#ty').value*Math.max(0,+$('#ar').value||0);$('#co').textContent='≈ € '+Math.round(v).toLocaleString(RO?'ro-RO':'ru-RU')}
+function openCalc(){$('#pn').textContent=L('Рассчитать ремонт');$('#ps').textContent=L('Предварительный расчёт');$('#pd').style.display='none';$('#calc').style.display='grid';calc();$('#wa').href='https://wa.me/37369336522?text='+encodeURIComponent(L('Здравствуйте! Хочу рассчитать ремонт'));showP()}
 function view(l){document.body.classList.toggle('listing',l);$('#t3d').classList.toggle('on',!l);$('#tl').classList.toggle('on',l);closeP();if(!l&&mode==='focus')back()}
 function tick(now){const dt=Math.min((now-last)/1000,.1);last=now;
  if(gl){const t=RM?1:Math.min((now-gl.t0)/950,1),f=gl.from,o=gl.to;cur={th:f.th+(o.th-f.th)*e4(t),yaw:f.yaw+(o.yaw-f.yaw)*e2(t),r:f.r+(o.r-f.r)*e3(t),y:f.y+(o.y-f.y)*e3(t),pitch:f.pitch+(o.pitch-f.pitch)*e3(t)};if(t>=1){const d=gl.done;gl=null;d&&d()}}
@@ -201,7 +229,7 @@ g.addEventListener('wheel',e=>{e.preventDefault();if(mode==='focus'){back();tg=c
 function snap(d){if(mode==='focus'){back();tg=cur.th}tg=(Math.round((tg-D())/STEP)-d)*STEP+D()}
 $('#next').onclick=()=>snap(1);$('#prev').onclick=()=>snap(-1);$('#pc').onclick=closeP;
 ['#t3d','#n3d'].forEach(s=>$(s).onclick=()=>view(false));['#tl','#nlist','#more'].forEach(s=>$(s).onclick=()=>view(true));
-$('#ncalc').onclick=openCalc;$('#ty').onchange=calc;$('#ar').oninput=calc;
+if($('#ncalc'))$('#ncalc').onclick=openCalc;$('#ty').onchange=calc;$('#ar').oninput=calc;
 $('#lg').addEventListener('click',e=>{const b=e.target.closest('.c');if(b)openItem(+b.dataset.i)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('#panel').classList.contains('o')?closeP():back()}
  else if(e.key==='ArrowRight'||e.key==='ArrowDown')snap(1);else if(e.key==='ArrowLeft'||e.key==='ArrowUp')snap(-1)});
