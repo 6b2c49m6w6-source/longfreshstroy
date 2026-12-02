@@ -166,7 +166,7 @@ function tiles(seed){const S=1024,c=document.createElement('canvas'),b=document.
  x.fillStyle='#B8A583';y.fillStyle='#000';for(const p of[0,510,S-3])for(const[a,bb,w,h]of[[p,0,3,S],[0,p,S,3]]){x.fillRect(a,bb,w,h);y.fillRect(a,bb,w,h)}
  return[c,b]}
 function asphalt(seed){const S=1024,c=document.createElement('canvas'),b=document.createElement('canvas');c.width=c.height=b.width=b.height=S;const x=c.getContext('2d'),y=b.getContext('2d'),rnd=mb(seed);
- x.fillStyle='#3d3e40';x.fillRect(0,0,S,S);y.fillStyle='#808080';y.fillRect(0,0,S,S);
+ x.fillStyle='#62676d';x.fillRect(0,0,S,S);y.fillStyle='#808080';y.fillRect(0,0,S,S);
  for(let n=0;n<140;n++){const px=rnd()*S,py=rnd()*S,r=40+rnd()*160,g=x.createRadialGradient(px,py,0,px,py,r),v=rnd()<.5?'30,31,33':'82,82,84';g.addColorStop(0,'rgba('+v+','+(.05+rnd()*.08)+')');g.addColorStop(1,'rgba('+v+',0)');x.fillStyle=g;x.fillRect(px-r,py-r,2*r,2*r)}
  for(let n=0;n<90000;n++){const px=rnd()*S,py=rnd()*S,sz=rnd()<.9?1+rnd()*1.6:2+rnd()*2.6,t=rnd();let col;if(t<.45){const k=18+rnd()*30|0;col=k+','+k+','+(k+2)}else if(t<.9){const k=88+rnd()*60|0;col=k+','+k+','+(k-3)}else{const k=150+rnd()*70|0;col=k+','+(k-6)+','+(k-14)}
   x.fillStyle='rgba('+col+','+(.35+rnd()*.5)+')';x.fillRect(px,py,sz,sz);y.fillStyle=t<.45?'rgba(0,0,0,.6)':'rgba(255,255,255,.6)';y.fillRect(px,py,sz,sz)}
@@ -183,7 +183,7 @@ function build(){
  const ow=new THREE.Mesh(new THREE.CylinderGeometry(R,R,H,160,1,true),surf(R*T/2.4,H/2.4,{roughness:.32,envMapIntensity:.9,side:THREE.BackSide}));ow.position.y=H/2;sc.add(ow);mir(ow);
  const pil=new THREE.Mesh(new THREE.CylinderGeometry(RIN,RIN,H,120,1,true),surf(RIN*T/2.4,H/2.4,{roughness:.32,envMapIntensity:.9}));pil.position.y=H/2;sc.add(pil);mir(pil);
  const [ac,ab]=asphalt(7),am=new THREE.CanvasTexture(ac),abm=new THREE.CanvasTexture(ab);[am,abm].forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2*R/3,2*R/3);t.anisotropy=MA});am.colorSpace=THREE.SRGBColorSpace;
- const fl=new THREE.Mesh(new THREE.CircleGeometry(R,160),new THREE.MeshStandardMaterial({map:am,bumpMap:abm,bumpScale:2.2,roughness:.62,envMapIntensity:.55,transparent:true,opacity:.9}));fl.rotation.x=-Math.PI/2;sc.add(fl);
+ const fl=new THREE.Mesh(new THREE.CircleGeometry(R,160),new THREE.MeshStandardMaterial({map:am,bumpMap:abm,bumpScale:2.6,roughness:.95,metalness:0,envMapIntensity:.18}));fl.rotation.x=-Math.PI/2;sc.add(fl);
  const ce=new THREE.Mesh(new THREE.CircleGeometry(R,160),surf(2*R/2.4,2*R/2.4,{roughness:.45,side:THREE.BackSide}));ce.rotation.x=-Math.PI/2;ce.position.y=H;sc.add(ce);
  const lt=new THREE.MeshBasicMaterial({color:0xfff1d6,toneMapped:false}),gm=new THREE.MeshStandardMaterial({color:0xC9A25B,metalness:.95,roughness:.28});
  const cove=new THREE.Mesh(new THREE.RingGeometry(14.6,15.6,160),lt);cove.rotation.x=Math.PI/2;cove.position.y=H-.02;sc.add(cove);
