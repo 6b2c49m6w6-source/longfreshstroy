@@ -77,6 +77,12 @@ button,a{font:inherit;color:inherit}button{all:unset;cursor:pointer;font:inherit
 .tg{border-color:rgba(246,238,223,.35);background:rgba(22,20,18,.28);color:#F6EEDF}
 .listing .tg{border-color:var(--line);background:none;color:inherit}
 .listing .tg .on,.tg .on{color:#1E130E}
+/* компактная подпись, чтобы не мешала галерее */
+.cap h1{font-size:clamp(34px,min(5.4vw,8.5vh),84px)}
+.row{margin-top:12px}
+.row p{font-size:15px;line-height:1.55;max-width:440px}
+.cap .k{font-size:10px;letter-spacing:.34em}
+@media (max-width:819px),(orientation:portrait) and (max-width:1100px){.cap h1{font-size:clamp(30px,9vw,54px)}.row p{font-size:13px;max-width:88vw}}
 </style></head><body>
 <main id="g"></main><div id="veil"></div>
 <header class="nav"><a class="logo" href="/" aria-label="LONGFRESH STROY — главная"><i><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M6 10v10h12V10M12 20v-7"/></svg></i><div><b>LONGFRESH</b><small>STROY</small></div></a>
@@ -88,7 +94,7 @@ button,a{font:inherit;color:inherit}button{all:unset;cursor:pointer;font:inherit
  <div class="arrows"><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Вперёд">→</button></div>
  <div class="hint"><span class="rise"><span id="h1">Скролл или свайп — идти по коридору</span></span><span class="rise"><span id="h2">Нажмите на интерьер, чтобы рассмотреть</span></span></div>
  <div class="cap"><p class="k rise"><span>Точность в деталях</span></p><h1><span class="rise"><span>Ремонт</span></span><span class="rise"><em>под ключ.</em></span></h1>
-  <div class="row"><p>Изучите примеры интерьеров. Двигайтесь по галерее, выбирайте пространство и вдохновляйтесь результатом.</p><button class="more" id="more">Смотреть все 4 интерьера ↗</button></div></div>
+  <div class="row"><button class="more" id="more">Смотреть все 4 интерьера ↗</button></div></div>
  <div class="cnt" id="cnt">01<small> / 04</small></div>
  <div class="tg"><button class="on" id="t3d">3D-тур</button><button id="tl">Список</button></div>
  
