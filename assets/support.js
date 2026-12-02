@@ -50,9 +50,9 @@
     <div class="lf-head"><div><strong>${labels.assistant}</strong><small><span class="lf-head-dot"></span>${labels.subtitle}</small></div><button id="lf-close" class="lf-close" aria-label="${labels.close}" type="button">×</button></div>
     <div class="lf-log" id="lf-log" role="log" aria-live="polite" aria-relevant="additions"></div>
     <div class="lf-choices"><button type="button" data-topic="price">${labels.cost}</button><button type="button" data-topic="time">${labels.time}</button><button type="button" data-topic="guarantee">${labels.warranty}</button><button type="button" data-topic="consultation">${labels.human}</button></div>
-    <div class="lf-actions"><a href="${urls.wa}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="${urls.tg}" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="${urls.vb}">Viber ↗</a><a href="tel:+${phone}">☎ +373 69 33 65 22</a><button id="lf-request-btn" class="lf-request-btn" type="button">${labels.call}</button></div>
+    <div class="lf-actions"><a href="${urls.wa}" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true" class="ar"></span></a><a href="${urls.tg}" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true" class="ar"></span></a><a href="${urls.vb}">Viber <span aria-hidden="true" class="ar"></span></a><a href="tel:+${phone}">☎ +373 69 33 65 22</a><button id="lf-request-btn" class="lf-request-btn" type="button">${labels.call}</button></div>
     <form id="lf-request-form" class="lf-callback" name="support-${l}" method="POST" action="/${l==='ro'?'ro/':''}thank-you.html" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <button type="button" id="lf-callback-back" class="lf-back">← ${l==='ro'?'Înapoi la chat':'Назад к чату'}</button>
+      <button type="button" id="lf-callback-back" class="lf-back"><span aria-hidden="true" class="ar ar-w"></span> ${l==='ro'?'Înapoi la chat':'Назад к чату'}</button>
       <input type="hidden" name="form-name" value="support-${l}"/>
       <p class="lf-honeypot" hidden><label>Do not fill<input name="bot-field" autocomplete="off" tabindex="-1"></label></p>
       <label>${labels.name}<input name="name" type="text" maxlength="100" required autocomplete="name"></label>

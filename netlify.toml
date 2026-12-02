@@ -84,7 +84,7 @@ for lang in ('ru', 'ro'):
     ]
     faq_html = ''.join('<details class="faq-item"><summary>' + q + '</summary><p>' + ans + '</p></details>' for q, ans in faq)
     style = '<style>.pricing-hero{padding:48px 0;background:#241711;color:#fff7e6}.pricing-hero h1{font-size:clamp(2rem,5vw,4rem);line-height:1.15;margin:18px 0}.pricing-hero p{max-width:760px;line-height:1.7}.price-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}.price-tile{border:1px solid #dad6ce;background:#fff;padding:24px;color:#241711}.price-tile h3{font-size:1.15rem;margin:0 0 12px}.price-tile a{text-decoration:underline;text-underline-offset:4px}.price-tile strong{font-size:1.6rem;color:#79501f}.price-tile p{margin:12px 0 0}.price-note{max-width:800px;line-height:1.8}.price-tile a:focus-visible{outline:2px solid #79501f}</style>'
-    head = '<!DOCTYPE html><html lang="' + lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + title + '</title><meta name="description" content="' + description + '"><meta name="robots" content="index,follow"><link rel="canonical" href="' + url + '"><link rel="alternate" hreflang="' + lang + '-MD" href="' + url + '"><link rel="alternate" hreflang="' + ('ru' if ro else 'ro') + '-MD" href="' + alternate + '"><link rel="alternate" hreflang="x-default" href="' + (alternate if ro else url) + '"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta property="og:title" content="' + title + '"><meta property="og:description" content="' + description + '"><meta property="og:url" content="' + url + '"><meta property="og:type" content="website"><meta property="og:image" content="https://longfreshstroy.md/assets/images/hero-desktop-v2.webp"><meta property="og:image:width" content="1800"><meta property="og:image:height" content="984"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/theme-v7.css?v=11"><link rel="stylesheet" href="/assets/support.css?v=10"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap"><script defer src="/assets/site.js?v=2"></script><script defer src="/assets/support.js?v=12"></script>' + style + '</head>'
+    head = '<!DOCTYPE html><html lang="' + lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + title + '</title><meta name="description" content="' + description + '"><meta name="robots" content="index,follow"><link rel="canonical" href="' + url + '"><link rel="alternate" hreflang="' + lang + '-MD" href="' + url + '"><link rel="alternate" hreflang="' + ('ru' if ro else 'ro') + '-MD" href="' + alternate + '"><link rel="alternate" hreflang="x-default" href="' + (alternate if ro else url) + '"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta property="og:title" content="' + title + '"><meta property="og:description" content="' + description + '"><meta property="og:url" content="' + url + '"><meta property="og:type" content="website"><meta property="og:image" content="https://longfreshstroy.md/assets/images/hero-desktop-v2.webp"><meta property="og:image:width" content="1800"><meta property="og:image:height" content="984"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/theme-v7.css?v=12"><link rel="stylesheet" href="/assets/support.css?v=11"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap"><script defer src="/assets/site.js?v=2"></script><script defer src="/assets/support.js?v=12"></script>' + style + '</head>'
     header = template[template.index('<body'):template.index('<main>')].replace(other + 'services/capital/', other + 'prices/').replace(prefix + '#estimate', prefix + 'prices/').replace('href="#request"', 'href="' + prefix + '#contact"')
     footer = template[template.index('</main>'):].replace(prefix + '#estimate', prefix + 'prices/')
     main = '<main><section class="pricing-hero"><div class="wrap"><a href="' + prefix + '">' + ('Acasă' if ro else 'Главная') + '</a><h1>' + h1 + '</h1><p>' + intro + '</p><a class="btn btn-copper" href="#estimate">' + ('Calculează costul' if ro else 'Рассчитать стоимость') + '</a></div></section><section class="section section-light"><div class="wrap"><h2>' + ('Tarife orientative pe m²' if ro else 'Ориентировочные цены за м²') + '</h2><div class="price-tiles">' + cards + '</div><p class="price-note">' + intro + '</p></div></section>' + calculator + '<section class="section section-warm"><div class="wrap price-note"><h2>' + budget_heading + '</h2><p>' + example + '</p><h2>' + factors_heading + '</h2><p>' + factors + '</p><h2>' + ('Întrebări frecvente' if ro else 'Частые вопросы') + '</h2>' + faq_html + '<p><a class="btn btn-copper" href="' + prefix + '#contact">' + ('Solicită un deviz' if ro else 'Запросить смету') + '</a></p></div></section>'
@@ -216,6 +216,37 @@ for path in Path('.').rglob('index.html'):
     path.write_text(source, encoding='utf-8')
 
 PY
+
+# Publish only the site itself: no working notes, no source comments.
+rm -f README.md SEO-v9-changes.md
+TOOLS="$(mktemp -d)"
+npm install --silent --no-audit --no-fund --prefix "$TOOLS" terser@5.36.0 >/dev/null
+NODE_PATH="$TOOLS/node_modules" node - <<'JS'
+const fs = require('fs'), path = require('path'), { minify } = require('terser');
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name.startsWith('.') || e.name === 'node_modules' ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+const js = async (code, module) => (await minify(code, { compress: false, mangle: false, module, format: { comments: false } })).code;
+const css = c => c.replace(/\\/\\*[\\s\\S]*?\\*\\//g, '');
+(async () => {
+  for (const f of walk('.')) {
+    if (f.endsWith('.min.js')) continue;
+    if (f.endsWith('.js')) fs.writeFileSync(f, await js(fs.readFileSync(f, 'utf8'), false));
+    else if (f.endsWith('.css')) fs.writeFileSync(f, css(fs.readFileSync(f, 'utf8')));
+    else if (f.endsWith('.html')) {
+      let s = fs.readFileSync(f, 'utf8').replace(/<!--[\\s\\S]*?-->/g, '');
+      s = s.replace(/(<style[^>]*>)([\\s\\S]*?)(<\\/style>)/g, (m, a, b, c) => a + css(b) + c);
+      const parts = [];
+      for (const m of s.matchAll(/(<script(?![^>]*\\bsrc=)(?![^>]*application\\/ld\\+json)([^>]*)>)([\\s\\S]*?)(<\\/script>)/g)) parts.push(m);
+      let out = '', last = 0;
+      for (const m of parts) {
+        out += s.slice(last, m.index) + m[1] + (m[3].trim() ? await js(m[3], /type=["']?module/.test(m[2])) : m[3]) + m[4];
+        last = m.index + m[0].length;
+      }
+      fs.writeFileSync(f, out + s.slice(last));
+    }
+  }
+})().catch(e => { console.error(e); process.exit(1); });
+JS
+rm -rf "$TOOLS"
 """
 
 [[redirects]]

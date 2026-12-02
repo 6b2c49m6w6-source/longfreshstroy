@@ -85,18 +85,19 @@ button,a{font:inherit;color:inherit}button{all:unset;cursor:pointer;font:inherit
 @media (max-width:819px),(orientation:portrait) and (max-width:1100px){.cap h1{font-size:clamp(30px,9vw,54px)}.row p{font-size:13px;max-width:88vw}}
 /* убраны верхние надписи */
 .k1,.hint{display:none!important}
+.ar{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.32em;flex:none;background:currentColor;-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat;--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9.5 7H17v7.5'/%3E%3C/svg%3E")}.ar.ar-e{--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E")}.ar.ar-w{--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M10.5 6.5 5 12l5.5 5.5'/%3E%3C/svg%3E")}.ar.ar-s{--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6.5 13.5 12 19l5.5-5.5'/%3E%3C/svg%3E")}.arrows .ar{width:24px;height:24px}
 </style></head><body>
 <main id="g"></main><div id="veil"></div>
 <header class="nav"><a class="logo" href="/" aria-label="LONGFRESH STROY — главная"><i><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M6 10v10h12V10M12 20v-7"/></svg></i><div><b>LONGFRESH</b><small>STROY</small></div></a>
 <nav class="links"><button id="n3d">3D-тур</button><button id="nlist">Галерея</button><a href="/#process">Как мы работаем</a><a href="/#contact">Контакты</a></nav>
-<div class="r"><a class="ru" href="/ro/">RO</a><button class="cta" id="ncalc">◈ <span>Рассчитать ремонт</span><em class="s">Расчёт</em> ↗</button></div></header>
+<div class="r"><a class="ru" href="/ro/">RO</a><button class="cta" id="ncalc">◈ <span>Рассчитать ремонт</span><em class="s">Расчёт</em> <span aria-hidden="true" class="ar"></span></button></div></header>
 <section id="list"><div class="grid" id="lg"></div></section>
 <div class="gui" id="gui">
  <p class="k k1 rise"><span>Виртуальная галерея проектов</span></p>
- <div class="arrows"><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Вперёд">→</button></div>
+ <div class="arrows"><button id="prev" aria-label="Назад"><span aria-hidden="true" class="ar ar-w"></span></button><button id="next" aria-label="Вперёд"><span aria-hidden="true" class="ar ar-e"></span></button></div>
  <div class="hint"><span class="rise"><span id="h1">Скролл или свайп — идти по коридору</span></span><span class="rise"><span id="h2">Нажмите на интерьер, чтобы рассмотреть</span></span></div>
  <div class="cap"><p class="k rise"><span>Точность в деталях</span></p><h1><span class="rise"><span>Ремонт</span></span><span class="rise"><em>под ключ.</em></span></h1>
-  <div class="row"><button class="more" id="more">Смотреть все 4 интерьера ↗</button></div></div>
+  <div class="row"><button class="more" id="more">Смотреть все 4 интерьера <span aria-hidden="true" class="ar"></span></button></div></div>
  <div class="cnt" id="cnt">01<small> / 04</small></div>
  <div class="tg"><button class="on" id="t3d">3D-тур</button><button id="tl">Список</button></div>
  
@@ -105,15 +106,15 @@ button,a{font:inherit;color:inherit}button{all:unset;cursor:pointer;font:inherit
  <h2 id="pn"></h2><div class="sub" id="ps"></div><p id="pd"></p>
  <div id="calc"><label>Тип ремонта<select id="ty"><option value="75">Косметический — от €75/м²</option><option value="150">Капитальный — от €150/м²</option><option value="250">Дизайнерский — от €250/м²</option><option value="750">Ванная под ключ — от €750/м²</option></select></label>
  <label>Площадь, м²<input id="ar" type="number" min="5" max="1000" value="50"></label><div id="co"></div><small>Ориентир без материалов. Точная смета — после замера.</small></div>
- <a class="buy" id="wa" href="https://wa.me/37369336522" target="_blank" rel="noopener">Обсудить в WhatsApp ↗</a><a class="tel" href="tel:+37369336522">Позвонить +373 69 33 65 22</a></aside>
+ <a class="buy" id="wa" href="https://wa.me/37369336522" target="_blank" rel="noopener">Обсудить в WhatsApp <span aria-hidden="true" class="ar"></span></a><a class="tel" href="tel:+37369336522">Позвонить +373 69 33 65 22</a></aside>
 <script>
 // ---- язык (?lang=ro) и режим заставки (?intro=1 внутри iframe главной)
 const Q=new URLSearchParams(location.search),RO=Q.get('lang')==='ro',INTRO=Q.get('intro')==='1'&&window.top!==window;
 const TR={'3D-тур':'Tur 3D','Галерея':'Galerie','Как мы работаем':'Cum lucrăm','Контакты':'Contact','Рассчитать ремонт':'Calculează renovarea','Расчёт':'Calcul',
 'Виртуальная галерея проектов':'Galerie virtuală de proiecte','Скролл или свайп — идти по коридору':'Derulați sau glisați — mergeți pe coridor','Нажмите на интерьер, чтобы рассмотреть':'Atingeți un interior pentru a-l vedea',
 'Точность в деталях':'Precizie în detalii','Ремонт':'Renovare','под ключ.':'la cheie.','Изучите примеры интерьеров. Двигайтесь по галерее, выбирайте пространство и вдохновляйтесь результатом.':'Explorați exemple de interioare. Parcurgeți galeria, alegeți spațiul și inspirați-vă din rezultat.',
-'Смотреть все 4 интерьера ↗':'Vezi toate cele 4 interioare ↗','Список':'Listă','Тип ремонта':'Tipul renovării','Косметический — от €75/м²':'Cosmetică — de la €75/m²','Капитальный — от €150/м²':'Capitală — de la €150/m²','Дизайнерский — от €250/м²':'După design — de la €250/m²','Ванная под ключ — от €750/м²':'Baie la cheie — de la €750/m²',
-'Площадь, м²':'Suprafața, m²','Ориентир без материалов. Точная смета — после замера.':'Orientativ, fără materiale. Devizul exact — după măsurători.','Обсудить в WhatsApp ↗':'Discutați pe WhatsApp ↗','Позвонить +373 69 33 65 22':'Sunați +373 69 33 65 22',
+'Смотреть все 4 интерьера':'Vezi toate cele 4 interioare','Список':'Listă','Тип ремонта':'Tipul renovării','Косметический — от €75/м²':'Cosmetică — de la €75/m²','Капитальный — от €150/м²':'Capitală — de la €150/m²','Дизайнерский — от €250/м²':'După design — de la €250/m²','Ванная под ключ — от €750/м²':'Baie la cheie — de la €750/m²',
+'Площадь, м²':'Suprafața, m²','Ориентир без материалов. Точная смета — после замера.':'Orientativ, fără materiale. Devizul exact — după măsurători.','Обсудить в WhatsApp':'Discutați pe WhatsApp','Позвонить +373 69 33 65 22':'Sunați +373 69 33 65 22',
 'Нажмите на интерьер — откроются детали':'Atingeți interiorul — se deschid detaliile','Esc или клик мимо — шаг назад':'Esc sau clic alături — un pas înapoi','Предварительный расчёт':'Calcul preliminar',
 'Здравствуйте! Хочу такой же ремонт: ':'Bună ziua! Vreau o renovare la fel: ','Здравствуйте! Хочу рассчитать ремонт':'Bună ziua! Aș dori un calcul pentru renovare','Пример интерьера':'Exemplu de interior',
 'Гостиная':'Living','Столовая':'Sufragerie','Спальня':'Dormitor','Спальня с мягким изголовьем':'Dormitor cu tăblie tapițată',
@@ -128,7 +129,7 @@ const L=t=>RO&&TR[t]||t;
   const ru=document.querySelector('.ru');ru.textContent='RU';ru.setAttribute('href','/3d/');
   $('#prev').setAttribute('aria-label','Înapoi');$('#next').setAttribute('aria-label','Înainte');$('#pc').setAttribute('aria-label','Închide')}
  if(INTRO){document.querySelectorAll('a[href]').forEach(a=>{if(!a.href.startsWith('tel:'))a.target='_top'});
-  const b=$('#ncalc');b.innerHTML='<span>'+L('Перейти на сайт')+'</span><em class="s">'+L('Перейти на сайт')+'</em> →';b.id='nenter';b.classList.add('enter');
+  const b=$('#ncalc');b.innerHTML='<span>'+L('Перейти на сайт')+'</span><em class="s">'+L('Перейти на сайт')+'</em> <span aria-hidden="true" class="ar ar-e"></span>';b.id='nenter';b.classList.add('enter');
   b.onclick=()=>parent.postMessage('lf-intro-close',location.origin);
   const ru=document.querySelector('.ru');if(ru)ru.style.display='none'}
 })();

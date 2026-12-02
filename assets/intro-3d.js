@@ -4,7 +4,7 @@
   var html = document.documentElement;
   if (!html.classList.contains('lf-intro')) return;
   var ro = html.lang === 'ro';
-  var label = ro ? 'Intră pe site →' : 'Перейти на сайт →';
+  var label = ro ? 'Intră pe site' : 'Перейти на сайт';
 
   var box = document.createElement('div');
   box.id = 'lf-intro';
@@ -20,7 +20,7 @@
   // Запасная кнопка, если галерея не загрузилась (например, нет WebGL)
   var skip = document.createElement('button');
   skip.type = 'button';
-  skip.textContent = label;
+  skip.innerHTML = label + ' <span aria-hidden="true" class="ar ar-e"></span>';
   skip.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 26px;border:1px solid #9C7430;background:#F4EBDA;color:#2A1B12;font:700 14px Manrope,Arial,sans-serif;letter-spacing:.08em;cursor:pointer;opacity:0;transition:opacity .4s;pointer-events:none';
   box.appendChild(skip);
 
