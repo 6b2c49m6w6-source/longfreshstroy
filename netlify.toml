@@ -4,7 +4,7 @@
   command = """
 set -eu
 mkdir -p assets/images
-curl --fail --location --retry 3 --connect-timeout 15 --max-time 90 'https://images.unsplash.com/photo-1723470917983-1862ee0a6cca?fit=crop&w=720&q=42&fm=webp' -o assets/images/hero-mobile-v2.webp
+curl --fail --location --retry 3 --connect-timeout 15 --max-time 90 'https://images.unsplash.com/photo-1723470917983-1862ee0a6cca?fit=crop&w=720&q=34&fm=webp' -o assets/images/hero-mobile-v2.webp
 curl --fail --location --retry 3 --connect-timeout 15 --max-time 90 'https://images.unsplash.com/photo-1723470917983-1862ee0a6cca?fit=crop&w=1800&q=65&fm=webp' -o assets/images/hero-desktop-v2.webp
 python3 - <<'PY'
 from pathlib import Path
@@ -27,7 +27,11 @@ for filename in ('index.html', 'ro/index.html', 'assets/style.css', 'assets/them
         if len(preloads) != 2:
             raise ValueError('Expected two hero preloads: ' + filename)
         source = re.sub(pattern, '', source)
-        source = source.replace('<head>', '<head>' + ''.join(preloads), 1)
+        viewport = '<meta content="width=device-width, initial-scale=1" name="viewport"/>'
+        if source.count(viewport) != 1:
+            raise ValueError('Expected one viewport meta: ' + filename)
+        # Media queries in preloads only work once the browser knows the viewport width.
+        source = source.replace(viewport, viewport + ''.join(preloads), 1)
         old_hero = '<div aria-label="Interior design and renovation" class="hero-photo" role="img"></div>'
         alt = 'Design interior și renovare' if filename.startswith('ro/') else 'Дизайн интерьера и ремонт'
         new_hero = '<picture class="hero-photo"><source media="(max-width:760px)" srcset="/assets/images/hero-mobile-v2.webp"><img src="/assets/images/hero-desktop-v2.webp" alt="' + alt + '" fetchpriority="high" loading="eager" width="1800" height="984"></picture>'
@@ -189,6 +193,27 @@ for path in Path('.').rglob('index.html'):
     source = source.replace('</head>', '<style id="lf-local-fonts">' + font_css + '</style></head>', 1)
     path.write_text(source, encoding='utf-8')
 
+# Preload the font files the first screen needs, so they load in parallel with the page.
+faces = {}
+for block in font_css.split('/* ')[1:]:
+    subset = block.split(' */', 1)[0].strip()
+    family = 'manrope' if 'Manrope' in block else 'playfair'
+    if family == 'playfair' and 'font-style: italic' not in block:
+        continue
+    found = re.search(r'/assets/fonts/[0-9a-f]+[.]woff2', block)
+    if found:
+        faces[(family, subset)] = found.group(0)
+for path in Path('.').rglob('index.html'):
+    if any(part.startswith('.') or part == 'node_modules' for part in path.parts):
+        continue
+    source = path.read_text(encoding='utf-8')
+    if 'lf-local-fonts' not in source or 'rel="preload" as="font"' in source:
+        continue
+    subsets = ['latin', 'latin-ext'] if '<html lang="ro"' in source else ['cyrillic', 'latin']
+    links = ''.join('<link rel="preload" as="font" type="font/woff2" crossorigin href="' + faces[(fam, sub)] + '">' for fam in ('manrope', 'playfair') for sub in subsets if (fam, sub) in faces)
+    source = source.replace('<head>', '<head>' + links, 1)
+    path.write_text(source, encoding='utf-8')
+
 PY
 """
 
@@ -217,16 +242,6 @@ PY
   for = "/assets/images/hero-mobile-v2.webp"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/"
-  [headers.values]
-    Link = '</assets/images/hero-mobile-v2.webp>; rel=preload; as=image; fetchpriority=high; media="(max-width: 760px)", </assets/images/hero-desktop-v2.webp>; rel=preload; as=image; fetchpriority=high; media="(min-width: 761px)"'
-
-[[headers]]
-  for = "/ro/"
-  [headers.values]
-    Link = '</assets/images/hero-mobile-v2.webp>; rel=preload; as=image; fetchpriority=high; media="(max-width: 760px)", </assets/images/hero-desktop-v2.webp>; rel=preload; as=image; fetchpriority=high; media="(min-width: 761px)"'
 
 [[headers]]
   for = "/assets/images/hero-desktop-v2.webp"
