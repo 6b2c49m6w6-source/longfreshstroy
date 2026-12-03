@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="Виртуальная 3D-галерея примеров интерьеров LONGFRESH STROY: ремонт квартир под ключ в Кишинёве.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="/3d/img/living.jpg">
+<link rel="preload" as="image" href="/3d/img/real-living-sofa.jpg">
 <title>LONGFRESH STROY — виртуальная галерея ремонтов</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <script src="/3d/three.min.js"></script>
@@ -97,7 +97,7 @@ button,a{font:inherit;color:inherit}button{all:unset;cursor:pointer;font:inherit
  <div class="arrows"><button id="prev" aria-label="Назад"><span aria-hidden="true" class="ar ar-w"></span></button><button id="next" aria-label="Вперёд"><span aria-hidden="true" class="ar ar-e"></span></button></div>
  <div class="hint"><span class="rise"><span id="h1">Скролл или свайп — идти по коридору</span></span><span class="rise"><span id="h2">Нажмите на интерьер, чтобы рассмотреть</span></span></div>
  <div class="cap"><p class="k rise"><span>Точность в деталях</span></p><h1><span class="rise"><span>Ремонт</span></span><span class="rise"><em>под ключ.</em></span></h1>
-  <div class="row"><button class="more" id="more">Смотреть все 4 интерьера <span aria-hidden="true" class="ar"></span></button></div></div>
+  <div class="row"><button class="more" id="more">Смотреть все 7 проектов <span aria-hidden="true" class="ar"></span></button></div></div>
  <div class="cnt" id="cnt">01<small> / 04</small></div>
  <div class="tg"><button class="on" id="t3d">3D-тур</button><button id="tl">Список</button></div>
  
@@ -113,14 +113,14 @@ const Q=new URLSearchParams(location.search),RO=Q.get('lang')==='ro',INTRO=Q.get
 const TR={'3D-тур':'Tur 3D','Галерея':'Galerie','Как мы работаем':'Cum lucrăm','Контакты':'Contact','Рассчитать ремонт':'Calculează renovarea','Расчёт':'Calcul',
 'Виртуальная галерея проектов':'Galerie virtuală de proiecte','Скролл или свайп — идти по коридору':'Derulați sau glisați — mergeți pe coridor','Нажмите на интерьер, чтобы рассмотреть':'Atingeți un interior pentru a-l vedea',
 'Точность в деталях':'Precizie în detalii','Ремонт':'Renovare','под ключ.':'la cheie.','Изучите примеры интерьеров. Двигайтесь по галерее, выбирайте пространство и вдохновляйтесь результатом.':'Explorați exemple de interioare. Parcurgeți galeria, alegeți spațiul și inspirați-vă din rezultat.',
-'Смотреть все 4 интерьера':'Vezi toate cele 4 interioare','Список':'Listă','Тип ремонта':'Tipul renovării','Косметический — от €75/м²':'Cosmetică — de la €75/m²','Капитальный — от €150/м²':'Capitală — de la €150/m²','Дизайнерский — от €250/м²':'După design — de la €250/m²','Ванная под ключ — от €750/м²':'Baie la cheie — de la €750/m²',
+'Смотреть все 7 проектов':'Vezi toate cele 7 proiecte','Список':'Listă','Тип ремонта':'Tipul renovării','Косметический — от €75/м²':'Cosmetică — de la €75/m²','Капитальный — от €150/м²':'Capitală — de la €150/m²','Дизайнерский — от €250/м²':'După design — de la €250/m²','Ванная под ключ — от €750/м²':'Baie la cheie — de la €750/m²',
 'Площадь, м²':'Suprafața, m²','Ориентир без материалов. Точная смета — после замера.':'Orientativ, fără materiale. Devizul exact — după măsurători.','Обсудить в WhatsApp':'Discutați pe WhatsApp','Позвонить +373 69 33 65 22':'Sunați +373 69 33 65 22',
 'Нажмите на интерьер — откроются детали':'Atingeți interiorul — se deschid detaliile','Esc или клик мимо — шаг назад':'Esc sau clic alături — un pas înapoi','Предварительный расчёт':'Calcul preliminar',
 'Здравствуйте! Хочу такой же ремонт: ':'Bună ziua! Vreau o renovare la fel: ','Здравствуйте! Хочу рассчитать ремонт':'Bună ziua! Aș dori un calcul pentru renovare','Пример интерьера':'Exemplu de interior',
 'Гостиная':'Living','Столовая':'Sufragerie','Спальня':'Dormitor','Спальня с мягким изголовьем':'Dormitor cu tăblie tapițată',
 'Мягкая зона отдыха, глубокие тона и тёплая подсветка.':'Zonă de relaxare confortabilă, tonuri profunde și iluminare caldă.','Обеденная зона с большим столом и светом над ним.':'Zonă de luat masa cu o masă mare și lumină deasupra.',
 'Спокойная спальня с подсветкой, плотными шторами и текстилем.':'Dormitor liniștit cu iluminare ambientală, draperii groase și textile.','Тёплый свет у изголовья и глубокие фактуры.':'Lumină caldă la tăblie și texturi bogate.',
-'Перейти на сайт':'Intră pe site'};
+'Перейти на сайт':'Intră pe site','Гостиная с диваном':'Living cu canapea','Световые линии на потолке, молдинги и мягкий свет у стены.':'Linii de lumină pe tavan, moldinguri și lumină caldă pe perete.','Гостиная с ТВ-зоной':'Living cu zonă TV','ТВ-стена с подсветкой, подвесная тумба и световой контур на потолке.':'Perete TV iluminat, comodă suspendată și contur luminos pe tavan.','ТВ-стена вечером':'Perete TV seara','Многоуровневая рамка с подсветкой и световая линия по полу.':'Ramă pe mai multe niveluri cu iluminare și linie de lumină la podea.','Коридор с подсветкой':'Hol cu iluminare','Скрытые двери в цвет стены и подсветка вдоль пола и потолка.':'Uși ascunse în culoarea peretelui și iluminare de-a lungul podelei și tavanului.','Скрытые двери и молдинги':'Uși ascunse și moldinguri','Двери скрытого монтажа, молдинги и тёплая подсветка по периметру.':'Uși cu montaj ascuns, moldinguri și iluminare caldă pe contur.','Спальня':'Dormitor','Мягкое изголовье, трековый свет и подсветка за карнизом.':'Tăblie tapițată, iluminare pe șină și lumină ascunsă după cornișă.','Ванная комната':'Baie','Крупноформатный керамогранит, ниши, инсталляция и подсветка потолка.':'Gresie porțelanată de format mare, nișe, instalație suspendată și tavan iluminat.','Наш проект':'Proiectul nostru'};
 const L=t=>RO&&TR[t]||t;
 (function(){const $=q=>document.querySelector(q);
  if(RO){document.documentElement.lang='ro';document.title='LONGFRESH STROY — galerie virtuală de renovări';
@@ -135,9 +135,9 @@ const L=t=>RO&&TR[t]||t;
 })();
 </script>
 <script>
-// PHOTOS: примеры интерьеров (не портфолио); замените на фото реальных работ.
-const PHOTOS=['/3d/img/living.jpg','/3d/img/dining.jpg','/3d/img/bedroom.jpg','/3d/img/bedroom-headboard.jpg'];
-const IT0=[{n:'Гостиная',m:'Пример интерьера',d:'Мягкая зона отдыха, глубокие тона и тёплая подсветка.',t:0},{n:'Столовая',m:'Пример интерьера',d:'Обеденная зона с большим столом и светом над ним.',t:0},{n:'Спальня',m:'Пример интерьера',d:'Спокойная спальня с подсветкой, плотными шторами и текстилем.',t:0},{n:'Спальня с мягким изголовьем',m:'Пример интерьера',d:'Тёплый свет у изголовья и глубокие фактуры.',t:0}];
+// Фото выполненных работ LONGFRESH STROY.
+const PHOTOS=['/3d/img/real-living-sofa.jpg','/3d/img/real-living-tv-day.jpg','/3d/img/real-living-tv-night.jpg','/3d/img/real-hallway-led.jpg','/3d/img/real-living-doors-led.jpg','/3d/img/real-bedroom.jpg','/3d/img/real-bathroom-grey.jpg'];
+const IT0=[{n:'Гостиная с диваном',m:'Наш проект',d:'Световые линии на потолке, молдинги и мягкий свет у стены.',t:0},{n:'Гостиная с ТВ-зоной',m:'Наш проект',d:'ТВ-стена с подсветкой, подвесная тумба и световой контур на потолке.',t:0},{n:'ТВ-стена вечером',m:'Наш проект',d:'Многоуровневая рамка с подсветкой и световая линия по полу.',t:0},{n:'Коридор с подсветкой',m:'Наш проект',d:'Скрытые двери в цвет стены и подсветка вдоль пола и потолка.',t:0},{n:'Скрытые двери и молдинги',m:'Наш проект',d:'Двери скрытого монтажа, молдинги и тёплая подсветка по периметру.',t:0},{n:'Спальня',m:'Наш проект',d:'Мягкое изголовье, трековый свет и подсветка за карнизом.',t:0},{n:'Ванная комната',m:'Наш проект',d:'Крупноформатный керамогранит, ниши, инсталляция и подсветка потолка.',t:0}];
 const IT=IT0.map(o=>({...o,n:L(o.n),m:L(o.m),d:L(o.d)}));
 const N=IT.length,$=s=>document.querySelector(s),T=Math.PI*2,R=18,RIN=12.2,H=6.2,PY=1.95,SN=36,STEP=T/SN;
 const P=()=>innerWidth<innerHeight,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,pad=n=>String(n).padStart(2,'0');
