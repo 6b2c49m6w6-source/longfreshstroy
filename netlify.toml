@@ -101,7 +101,7 @@ sitemap = Path('sitemap.xml')
 xml = sitemap.read_text(encoding='utf-8')
 for loc in ('https://longfreshstroy.md/prices/', 'https://longfreshstroy.md/ro/prices/'):
     if '<loc>' + loc + '</loc>' not in xml:
-        entry = '<url><loc>' + loc + '</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="ru-MD" href="https://longfreshstroy.md/prices/" /><xhtml:link rel="alternate" hreflang="ro-MD" href="https://longfreshstroy.md/ro/prices/" /></url>'
+        entry = '<url><loc>' + loc + '</loc><lastmod>2026-12-02</lastmod><xhtml:link rel="alternate" hreflang="ru-MD" href="https://longfreshstroy.md/prices/" /><xhtml:link rel="alternate" hreflang="ro-MD" href="https://longfreshstroy.md/ro/prices/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://longfreshstroy.md/prices/" /></url>'
         xml = xml.replace('</urlset>', entry + '</urlset>')
 sitemap.write_text(xml, encoding='utf-8')
 
@@ -147,7 +147,7 @@ for lang, entries in catalog.items():
         if '<loc>' + url + '</loc>' not in xml:
             ru_url = domain + '/services/' + slug + '/'
             ro_url = domain + '/ro/services/' + slug + '/'
-            item = '<url><loc>' + url + '</loc><lastmod>2026-11-30</lastmod><xhtml:link rel="alternate" hreflang="ru-MD" href="' + ru_url + '" /><xhtml:link rel="alternate" hreflang="ro-MD" href="' + ro_url + '" /></url>'
+            item = '<url><loc>' + url + '</loc><lastmod>2026-12-02</lastmod><xhtml:link rel="alternate" hreflang="ru-MD" href="' + ru_url + '" /><xhtml:link rel="alternate" hreflang="ro-MD" href="' + ro_url + '" /><xhtml:link rel="alternate" hreflang="x-default" href="' + ru_url + '" /></url>'
             xml = xml.replace('</urlset>', item + '</urlset>')
     links += '</div></div></section>'
     base.write_text(template.replace('</main>', links + '</main>', 1), encoding='utf-8')
