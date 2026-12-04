@@ -3,7 +3,9 @@
   "private": true,
   "description": "Сборка урезанного three.js для /3d/ (только используемые классы)",
   "scripts": {
-    "build": "esbuild entry.js --bundle --minify --format=iife --global-name=THREE --target=es2019 --legal-comments=none --banner:js=\"/* three.js r160 (MIT, https://github.com/mrdoob/three.js) — урезанная сборка для /3d/, см. tools/three-lite */\" --outfile=../../3d/three.r160.lite.js"
+    "build": "npm run build:core && npm run build:post",
+    "build:core": "esbuild entry.js --bundle --minify --format=iife --global-name=THREE --target=es2019 --legal-comments=none --banner:js=\"/* three.js r160 (MIT, https://github.com/mrdoob/three.js) — урезанная сборка для /3d/, см. tools/three-lite */\" --outfile=../../3d/three.r160.lite.js",
+    "build:post": "node build-post.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

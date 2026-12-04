@@ -283,8 +283,24 @@ rm -rf "$TOOLS"
 # 3D-галерея: в имени файла версия three.js — при обновлении файл переименовывается.
 [[headers]]
   for = "/3d/three.r160.lite.js"
+  # кэшируется навсегда: после пересборки меняйте ?v= в 3d/index.html
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/3d/three.r160.post.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/3d/tex/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/3d/env/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
 
 [[headers]]
   for = "/3d/img/*"

@@ -5,7 +5,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="description" content="Виртуальная 3D-галерея примеров интерьеров LONGFRESH STROY: ремонт квартир под ключ в Кишинёве.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="script" href="/3d/three.r160.lite.js">
+<link rel="preload" as="script" href="/3d/three.r160.lite.js?v=3">
 <link rel="preload" as="image" href="/3d/img/real-living-sofa.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"></noscript>
 <!-- three.js грузится отложенно: страница и интерфейс показываются сразу, 3D-сцена собирается после загрузки -->
-<script id="three" src="/3d/three.r160.lite.js" defer></script>
+<script id="three" src="/3d/three.r160.lite.js?v=3" defer></script>
 <style>
 :root{--wall:#E6D9C0;--ink:#2A1B12;--ink60:rgba(42,27,18,.72);--line:rgba(140,102,50,.55);--panel:#F4EBDA;--gold:#9C7430;--gold2:linear-gradient(135deg,#E3C688,#BC914A);
 --sans:"Manrope",Arial,sans-serif;--serif:"Playfair Display",Georgia,serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
@@ -158,8 +158,22 @@ const IT0=[{n:'Гостиная с диваном',m:'Наш проект',d:'С
 const IT=IT0.map(o=>({...o,n:L(o.n),m:L(o.m),d:L(o.d)}));
 const N=IT.length,$=s=>document.querySelector(s),T=Math.PI*2,R=18,RIN=12.2,H=6.2,PY=1.95,SN=36,STEP=T/SN;
 const P=()=>innerWidth<innerHeight,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,pad=n=>String(n).padStart(2,'0');
-let rd,sc,cam,ray,v2;
-function init3d(){rd=new THREE.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.outputColorSpace=THREE.SRGBColorSpace;$('#g').appendChild(rd.domElement);
+let rd,sc,cam,ray,v2,comp=null,bokeh=null,ftE=16;
+// ---- качество: телефоны, слабые устройства и заставка на главной идут облегчённым путём (текстуры 512, без постобработки)
+const LQ=Q.has('lq')||!Q.has('hq')&&(INTRO||matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<700||(navigator.hardwareConcurrency||8)<4);
+// ---- фото-текстуры (мрамор, терраццо, хлопковая бумага: альбедо + normal + roughness) и HDR-окружение
+// начинают грузиться сразу, параллельно с three.js. Не загрузились за 4 с — сцена строится на процедурных текстурах, как раньше.
+const img=u=>new Promise((res,rej)=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=rej;i.src=u}),TXU=(n,d,m)=>'/3d/tex/'+n+'-'+(LQ?m:d)+'.webp';
+const ASSETS=Promise.all([['wall',TXU('marble',1024,512)],['wallN',TXU('marble-n',1024,512)],['wallR',TXU('marble-r',512,512)],['floor',TXU('terrazzo',1024,512)],['floorN',TXU('terrazzo-n',512,512)],['floorR',TXU('terrazzo-r',512,512)],['paper',TXU('paper',512,256)],['paperN',TXU('paper-n',256,256)]]
+ .map(([k,u])=>img(u).then(v=>[k,v])).concat(fetch('/3d/env/hall-256.hdr').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(v=>['hdr',v]))).then(Object.fromEntries);
+ASSETS.catch(()=>{});
+const loadJS=u=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+// HDR (Radiance RGBE, без RLE) → half-float equirect-текстура
+function rgbe(buf){const u=new Uint8Array(buf);let i=0,l='';for(;i<u.length;i++){const c=u[i];if(c===10){if(/^-Y \d+ \+X \d+$/.test(l)){i++;break}l=''}else l+=String.fromCharCode(c)}
+ const m=l.match(/(\d+) \+X (\d+)/),h=+m[1],w=+m[2],d=new Uint16Array(w*h*4),F=THREE.DataUtils.toHalfFloat,one=F(1);
+ for(let p=0;p<w*h;p++){const o=i+p*4,e=u[o+3],f=e?Math.pow(2,e-136):0;d[p*4]=F(u[o]*f);d[p*4+1]=F(u[o+1]*f);d[p*4+2]=F(u[o+2]*f);d[p*4+3]=one}
+ const t=new THREE.DataTexture(d,w,h,THREE.RGBAFormat,THREE.HalfFloatType);t.mapping=THREE.EquirectangularReflectionMapping;t.magFilter=t.minFilter=THREE.LinearFilter;t.flipY=true;t.needsUpdate=true;return t}
+function init3d(){rd=new THREE.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,LQ?1.5:2));rd.outputColorSpace=THREE.SRGBColorSpace;$('#g').appendChild(rd.domElement);
  sc=new THREE.Scene();rd.toneMapping=THREE.ACESFilmicToneMapping;rd.toneMappingExposure=1.05;sc.background=new THREE.Color(0xE6D9C0);sc.fog=new THREE.Fog(0xE6D9C0,14,60);
  cam=new THREE.PerspectiveCamera(56,1,.05,100);ray=new THREE.Raycaster();v2=new THREE.Vector2()}
 function cv(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=rd.capabilities.getMaxAnisotropy();t.userData=c;return t}
@@ -198,20 +212,24 @@ function asphalt(seed){const S=1024,c=document.createElement('canvas'),b=documen
  for(let n=0;n<90000;n++){const px=rnd()*S,py=rnd()*S,sz=rnd()<.9?1+rnd()*1.6:2+rnd()*2.6,t=rnd();let col;if(t<.45){const k=18+rnd()*30|0;col=k+','+k+','+(k+2)}else if(t<.9){const k=88+rnd()*60|0;col=k+','+k+','+(k-3)}else{const k=150+rnd()*70|0;col=k+','+(k-6)+','+(k-14)}
   x.fillStyle='rgba('+col+','+(.35+rnd()*.5)+')';x.fillRect(px,py,sz,sz);y.fillStyle=t<.45?'rgba(0,0,0,.6)':'rgba(255,255,255,.6)';y.fillRect(px,py,sz,sz)}
  return[c,b]}
-function build(){
- const MA=rd.capabilities.getMaxAnisotropy(),[tc,tb]=tiles(3);
- const surf=(rx,ry,o)=>{const m=new THREE.CanvasTexture(tc),b=new THREE.CanvasTexture(tb);[m,b].forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=MA});m.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial(Object.assign({map:m,bumpMap:b,bumpScale:1.5},o))};
+function build(A){
+ const MA=rd.capabilities.getMaxAnisotropy(),[tc,tb]=A?[]:tiles(3),V2=k=>new THREE.Vector2(k,k);
+ // одна GPU-текстура на картинку, клоны отличаются только повтором
+ const BT=new Map(),TX=(im,rx,ry,srgb)=>{let b=BT.get(im);if(!b){b=new THREE.Texture(im);b.wrapS=b.wrapT=THREE.RepeatWrapping;b.anisotropy=MA;if(srgb)b.colorSpace=THREE.SRGBColorSpace;b.needsUpdate=true;BT.set(im,b)}const t=b.clone();t.repeat.set(rx,ry);return t};
+ const surf=(rx,ry,o)=>A?new THREE.MeshStandardMaterial(Object.assign({map:TX(A.wall,rx,ry,1),normalMap:TX(A.wallN,rx,ry),normalScale:V2(.7),roughnessMap:TX(A.wallR,rx,ry)},o,{roughness:(o.roughness||.32)/.32})):(()=>{const m=new THREE.CanvasTexture(tc),b=new THREE.CanvasTexture(tb);[m,b].forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=MA});m.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial(Object.assign({map:m,bumpMap:b,bumpScale:1.5},o))})();
  // окружение для отражений
  const pm=new THREE.PMREMGenerator(rd),es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.BoxGeometry(34,12,34),new THREE.MeshBasicMaterial({color:0xa89878,side:THREE.BackSide})));
  {const f=new THREE.Mesh(new THREE.PlaneGeometry(34,34),new THREE.MeshBasicMaterial({color:0x3b342c}));f.rotation.x=-Math.PI/2;f.position.y=-5.9;es.add(f)}
  for(let i=0;i<8;i++){const p=new THREE.Mesh(new THREE.PlaneGeometry(7,3),new THREE.MeshBasicMaterial({color:0xffffff}));p.position.set(Math.cos(i*.785)*9,5.9,Math.sin(i*.785)*9);p.rotation.x=Math.PI/2;es.add(p)}
- sc.environment=pm.fromScene(es,.03).texture;sc.add(new THREE.HemisphereLight(0xfff6e6,0xd2bd96,.5));
+ sc.environment=A?pm.fromEquirectangular(rgbe(A.hdr)).texture:pm.fromScene(es,.03).texture;sc.add(new THREE.HemisphereLight(0xfff6e6,0xd2bd96,.5));
  for(let i=0;i<10;i++){const a=i*T/10,l=new THREE.PointLight(0xffe6bf,26,15,2);l.position.set(15.1*Math.cos(a),5.6,15.1*Math.sin(a));sc.add(l)}
  const mir=m=>{const o=m.clone();o.position.y=-m.position.y;o.scale.y=-1;sc.add(o)};
  const ow=new THREE.Mesh(new THREE.CylinderGeometry(R,R,H,160,1,true),surf(R*T/2.4,H/2.4,{roughness:.32,envMapIntensity:.9,side:THREE.BackSide}));ow.position.y=H/2;sc.add(ow);mir(ow);
  const pil=new THREE.Mesh(new THREE.CylinderGeometry(RIN,RIN,H,120,1,true),surf(RIN*T/2.4,H/2.4,{roughness:.32,envMapIntensity:.9}));pil.position.y=H/2;sc.add(pil);mir(pil);
- const [ac,ab]=asphalt(7),am=new THREE.CanvasTexture(ac),abm=new THREE.CanvasTexture(ab);[am,abm].forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2*R/3,2*R/3);t.anisotropy=MA});am.colorSpace=THREE.SRGBColorSpace;
- const fl=new THREE.Mesh(new THREE.CircleGeometry(R,160),new THREE.MeshStandardMaterial({map:am,bumpMap:abm,bumpScale:2.2,roughness:.62,envMapIntensity:.55,transparent:true,opacity:.9}));fl.rotation.x=-Math.PI/2;sc.add(fl);
+ let flM;if(A){const r=2*R/3;flM=new THREE.MeshStandardMaterial({map:TX(A.floor,r,r,1),normalMap:TX(A.floorN,r,r),normalScale:V2(.18),roughnessMap:TX(A.floorR,r,r),roughness:1.7,envMapIntensity:.32,transparent:true,opacity:.88})}
+ else{const [ac,ab]=asphalt(7),am=new THREE.CanvasTexture(ac),abm=new THREE.CanvasTexture(ab);[am,abm].forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2*R/3,2*R/3);t.anisotropy=MA});am.colorSpace=THREE.SRGBColorSpace;
+  flM=new THREE.MeshStandardMaterial({map:am,bumpMap:abm,bumpScale:2.2,roughness:.62,envMapIntensity:.55,transparent:true,opacity:.9})}
+ const fl=new THREE.Mesh(new THREE.CircleGeometry(R,160),flM);fl.rotation.x=-Math.PI/2;sc.add(fl);
  const ce=new THREE.Mesh(new THREE.CircleGeometry(R,160),surf(2*R/2.4,2*R/2.4,{roughness:.45,side:THREE.BackSide}));ce.rotation.x=-Math.PI/2;ce.position.y=H;sc.add(ce);
  const lt=new THREE.MeshBasicMaterial({color:0xfff1d6,toneMapped:false}),gm=new THREE.MeshStandardMaterial({color:0xC9A25B,metalness:.95,roughness:.28});
  const cove=new THREE.Mesh(new THREE.RingGeometry(14.6,15.6,160),lt);cove.rotation.x=Math.PI/2;cove.position.y=H-.02;sc.add(cove);
@@ -271,8 +289,8 @@ function build(){
    off+=2*L}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));return g}
  const ring=(w,h,bw,d,bv)=>{const S=new THREE.Shape();S.moveTo(-w/2,-h/2);S.lineTo(w/2,-h/2);S.lineTo(w/2,h/2);S.lineTo(-w/2,h/2);S.closePath();const iw=w/2-bw,ih=h/2-bw,Hl=new THREE.Path();Hl.moveTo(-iw,-ih);Hl.lineTo(-iw,ih);Hl.lineTo(iw,ih);Hl.lineTo(iw,-ih);Hl.closePath();S.holes.push(Hl);return new THREE.ExtrudeGeometry(S,{depth:d,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:3,curveSegments:1})};
- const paper=cv(512,512,(x,w,h)=>{const r=mb(5);x.fillStyle='#F3ECDF';x.fillRect(0,0,w,h);for(let i=0;i<26000;i++){x.fillStyle='rgba('+(r()<.5?'255,255,250':'150,130,100')+','+(.03+r()*.05)+')';x.fillRect(r()*w,r()*h,1,1)}});
- paper.wrapS=paper.wrapT=THREE.RepeatWrapping;paper.repeat.set(2,2);
+ const paper=A?TX(A.paper,2,2,1):cv(512,512,(x,w,h)=>{const r=mb(5);x.fillStyle='#F3ECDF';x.fillRect(0,0,w,h);for(let i=0;i<26000;i++){x.fillStyle='rgba('+(r()<.5?'255,255,250':'150,130,100')+','+(.03+r()*.05)+')';x.fillRect(r()*w,r()*h,1,1)}});
+ if(!A){paper.wrapS=paper.wrapT=THREE.RepeatWrapping;paper.repeat.set(2,2)}
  // плоскости на стене изгибаем по радиусу стены, иначе их края уходят за изогнутую стену и режутся вертикальной линией
  const bend=(g,r,k)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,k*(r-Math.sqrt(r*r-x*x)))}return g},WP=(w,h,r,k)=>bend(new THREE.PlaneGeometry(w,h,24,1),r,k);
  const G={halO:WP(2.8,3.8,R,1),halI:WP(2.8,3.8,RIN,-1),shO:WP(FW+1,FH+1.1,R,1),shI:WP(FW+1,FH+1.1,RIN,-1),mould:moulding(FW,FH),
@@ -280,7 +298,7 @@ function build(){
   lampBar:new THREE.CylinderGeometry(.03,.03,.78,24).rotateZ(Math.PI/2),lampCap:new THREE.SphereGeometry(.03,12,8),lampArm:new THREE.CylinderGeometry(.011,.011,.2,10).rotateX(Math.PI/2),lampBase:new THREE.CylinderGeometry(.04,.04,.02,20).rotateX(Math.PI/2),bulb:new THREE.PlaneGeometry(.7,.012),
   glow:new THREE.PlaneGeometry(FW+.2,1.8),hit:new THREE.PlaneGeometry(1.7,2.3)};
  const gold=new THREE.MeshStandardMaterial({map:PR.map,roughnessMap:PR.rough,bumpMap:PR.bump,bumpScale:1.2,metalness:1,roughness:1,envMapIntensity:1.45}),
-  matIv=new THREE.MeshStandardMaterial({map:paper,roughness:.95}),cutM=new THREE.MeshStandardMaterial({color:0xFBF7EE,roughness:.85}),
+  matIv=new THREE.MeshStandardMaterial(A?{map:paper,normalMap:TX(A.paperN,3,3),normalScale:V2(.45),roughness:.9}:{map:paper,roughness:.95}),cutM=new THREE.MeshStandardMaterial({color:0xFBF7EE,roughness:.85}),
   brass=new THREE.MeshStandardMaterial({color:0xC7A464,metalness:.9,roughness:.3}),
   glowM=B({map:cv(256,256,(x,w,h)=>{x.save();x.scale(1,2);const g=x.createRadialGradient(w/2,0,0,w/2,0,w/2);g.addColorStop(0,'rgba(255,226,175,.42)');g.addColorStop(.45,'rgba(255,226,175,.14)');g.addColorStop(1,'rgba(255,226,175,0)');x.fillStyle=g;x.fillRect(0,0,w,h/2);x.restore()}),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),
   bulb=B({color:0xFFF0D0,toneMapped:false});
@@ -318,8 +336,27 @@ function tick(now){const dt=Math.min((now-last)/1000,.1);last=now;
  if(gl){const t=RM?1:Math.min((now-gl.t0)/950,1),f=gl.from,o=gl.to;cur={th:f.th+(o.th-f.th)*e4(t),yaw:f.yaw+(o.yaw-f.yaw)*e2(t),r:f.r+(o.r-f.r)*e3(t),y:f.y+(o.y-f.y)*e3(t),pitch:f.pitch+(o.pitch-f.pitch)*e3(t)};if(t>=1){const d=gl.done;gl=null;d&&d()}}
  else if(mode==='walk'){th+=RM?tg-th:(tg-th)*(1-Math.exp(-dt/.36));cur=W(th);const q=intro&&!RM?Math.min((now-intro)/1400,1):1,k=q>=1?0:Math.pow(2,-10*q);cur.th+=.16*k;cur.r-=.35*k}
  apply(cur);const i=focus>=0?slots[focus].idx:((Math.round(cur.th/STEP)%SN)+SN)%SN%N;const c=$('#cnt');const v=pad(i+1);if(c.dataset.v!==v){c.dataset.v=v;c.innerHTML=v+'<small> / '+pad(N)+'</small>'}}
-function loop(n){tick(n);rd.render(sc,cam);requestAnimationFrame(loop)}
-function size(){if(!rd)return;const w=innerWidth,h=innerHeight;rd.setSize(w,h);cam.aspect=w/h;cam.fov=w>=h?56:70;cam.updateProjectionMatrix()}
+function loop(n){const dt=n-(loop.t||n);loop.t=n;tick(n);
+ if(comp){ftE+=(Math.min(dt,100)-ftE)*.05;bokeh.enabled=focus>=0&&!gl;bokeh.uniforms.focus.value=P()?4.5:3.6;
+  // постобработка не успевает (> ~30 мс на кадр) — тихо отключаем её; материалы уже тонмапятся сами, картинка та же, только без эффектов
+  if(!Q.has('hq')&&n-(comp.t0||(comp.t0=n))>3000&&ftE>33){comp=null}else comp.render()}
+ if(!comp)rd.render(sc,cam);requestAnimationFrame(loop)}
+// ---- постобработка (десктоп): мягкий AO (GTAO), лёгкий bloom на светильниках, едва заметная глубина резкости.
+// Рендер идёт в half-float буфер без тонмаппинга, поэтому ACES вшиваем прямо в материалы (тот же результат, что и без постобработки),
+// а фото и световые линии (toneMapped:false) остаются как были.
+const ACES='vec3 lfRRT(vec3 v){vec3 a=v*(v+0.0245786)-0.000090537;vec3 b=v*(0.983729*v+0.4329510)+0.238081;return a/b;}vec3 lfACES(vec3 c){const mat3 I=mat3(vec3(0.59719,0.07600,0.02840),vec3(0.35458,0.90834,0.13383),vec3(0.04823,0.01566,0.83777));const mat3 O=mat3(vec3(1.60475,-0.10208,-0.00327),vec3(-0.53108,1.10813,-0.07276),vec3(-0.07367,-0.00605,1.07602));c*=1.05/0.6;c=I*c;c=lfRRT(c);c=O*c;return clamp(c,0.,1.);}\n';
+function setupPost(){const PP=window.THREE_POST;if(!PP)return;
+ const seen=new Set();sc.traverse(o=>{const m=o.material;if(!m||seen.has(m)||m.toneMapped===false)return;seen.add(m);m.onBeforeCompile=s=>{s.fragmentShader=ACES+s.fragmentShader.replace('#include <tonemapping_fragment>','gl_FragColor.rgb=lfACES(gl_FragColor.rgb);')};m.customProgramCacheKey=()=>'aces';m.needsUpdate=true});
+ rd.toneMapping=THREE.NoToneMapping;const w=innerWidth,h=innerHeight;
+ comp=new PP.EffectComposer(rd,new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,samples:4}));comp.addPass(new PP.RenderPass(sc,cam));
+ const ao=new PP.GTAOPass(sc,cam,w,h,undefined,{radius:.3,distanceExponent:1.6,thickness:1.2,scale:1,samples:12});ao.blendIntensity=.85;comp.addPass(ao);
+ comp.addPass(new PP.UnrealBloomPass(new THREE.Vector2(w,h),.22,.5,.9));
+ bokeh=new PP.BokehPass(sc,cam,{focus:3.6,aperture:.0006,maxblur:.004});comp.addPass(bokeh);
+ // полупрозрачные «наклейки» на стене (подсветка, тени, стекло) не должны попадать в буферы глубины AO и DOF, иначе вокруг рам шумные прямоугольники
+ const deco=[];sc.traverse(o=>{if(o.isMesh&&o.material.transparent&&!o.material.depthWrite)deco.push(o)});
+ for(const ps of[ao,bokeh]){const r=ps.render.bind(ps);ps.render=(...a)=>{deco.forEach(o=>o.visible=false);r(...a);deco.forEach(o=>o.visible=true)}}
+comp.addPass(new PP.OutputPass());size()}
+function size(){if(!rd)return;const w=innerWidth,h=innerHeight;rd.setSize(w,h);if(comp){comp.setPixelRatio(rd.getPixelRatio());comp.setSize(w,h)}cam.aspect=w/h;cam.fov=w>=h?56:70;cam.updateProjectionMatrix()}
 addEventListener('resize',size);
 const g=$('#g');
 function pick(e){if(!started)return -1;v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(v2,cam);const r=ray.intersectObjects(slots.map(s=>s.h),false);return r.length?r[0].object.userData.slot:-1}
@@ -340,9 +377,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$('#panel').classList.contai
  else if(e.key==='ArrowRight'||e.key==='ArrowDown')snap(1);else if(e.key==='ArrowLeft'||e.key==='ArrowUp')snap(-1)});
 let started=false;
 function no3d(){document.body.classList.add('no3d','ready');view(true)}
-function start(){if(started||!window.THREE)return;try{init3d()}catch(e){no3d();return}started=true;size();slots=build();th=tg=D();cur=W(th);
- intro=performance.now();
- requestAnimationFrame(loop);document.body.classList.add('ready')}
+function start(){if(started||!window.THREE)return;try{init3d()}catch(e){no3d();return}started=true;size();
+ const post=LQ?Promise.resolve():loadJS('/3d/three.r160.post.js?v=1').catch(()=>{});
+ Promise.race([Promise.all([ASSETS,post]).then(a=>a[0]),new Promise(r=>setTimeout(r,4000))]).catch(()=>null).then(A=>{
+  try{slots=build(A||null)}catch(e){console.error(e);if(!A)return no3d();rd.dispose();sc.clear();slots=build(null)}
+  if(!LQ)try{setupPost()}catch(e){console.error(e);comp=null}
+  th=tg=D();cur=W(th);intro=performance.now();requestAnimationFrame(loop);document.body.classList.add('ready')})}
 // Список и калькулятор работают сразу; 3D-сцена собирается, как только загрузится three.js (после первой отрисовки).
 thumbs();
 const boot=()=>requestAnimationFrame(()=>setTimeout(start,0)),s3=$('#three');
