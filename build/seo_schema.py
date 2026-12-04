@@ -51,7 +51,7 @@ def base_graph(source, url):
     ro = '<html lang="ro"' in source
     home = DOMAIN + ('/ro/' if ro else '/')
     title = meta(source, r'<title>(.*?)</title>')
-    h1 = text(meta(source, r'<h1[^>]*>(.*?)</h1>')) or title
+    h1 = title.split(' | ')[0].strip() or text(meta(source, r'<h1[^>]*>(.*?)</h1>'))
     graph = [
         {'@type': 'WebSite', '@id': DOMAIN + '/#website', 'name': 'LONGFRESH STROY', 'url': DOMAIN + '/'},
         {
