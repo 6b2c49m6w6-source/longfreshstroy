@@ -1,0 +1,2 @@
+// Только классы, которые использует /3d/index.html. Добавили новый THREE.* в сцену — добавьте его сюда и пересоберите (см. README.md).
+export { ACESFilmicToneMapping, AdditiveBlending, BackSide, BoxGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry, ExtrudeGeometry, Fog, FrontSide, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial, PMREMGenerator, Path, PerspectiveCamera, PlaneGeometry, PointLight, Raycaster, RepeatWrapping, RingGeometry, SRGBColorSpace, Scene, Shape, SphereGeometry, Vector2, WebGLRenderer } from 'three';
