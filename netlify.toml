@@ -220,6 +220,9 @@ for path in Path('.').rglob('index.html'):
 
 PY
 
+# Google Analytics 4 on every page, including the pages generated above.
+python3 tools/analytics.py .
+
 # Publish only the site itself: no working notes, no source comments.
 rm -f README.md SEO-v9-changes.md
 TOOLS="$(mktemp -d)"
