@@ -1,7 +1,8 @@
 """Build step: enrich schema.org JSON-LD on every page.
 
 Runs after the pages are generated (netlify.toml) and before minification:
-- Organization -> HomeAndConstructionBusiness with logo, image and sameAs.
+- Organization -> HomeAndConstructionBusiness with logo, image, sameAs, map and geo.
+- A Google Maps link next to Facebook in the footer of every page.
 - FAQPage built from the visible <details class="faq-item"> blocks.
 - Pages generated without JSON-LD (prices, new-build, house) get WebPage,
   BreadcrumbList and, for service pages, Service.
@@ -13,6 +14,10 @@ from pathlib import Path
 
 DOMAIN = 'https://longfreshstroy.md'
 ORG_ID = DOMAIN + '/#organization'
+# Google Business Profile (Google Maps card) of the company.
+MAP_URL = 'https://www.google.com/maps?cid=1930337007130376275'
+FACEBOOK_LINK = '<a href="https://www.facebook.com/share/1UYCUFG1Jv/" rel="noopener noreferrer" target="_blank">Facebook <span aria-hidden="true" class="ar"></span></a>'
+MAP_LINK = '<a href="' + MAP_URL + '" rel="noopener" target="_blank">Google Maps <span aria-hidden="true" class="ar"></span></a>'
 ORG = {
     '@type': 'HomeAndConstructionBusiness',
     '@id': ORG_ID,
@@ -23,7 +28,9 @@ ORG = {
     'telephone': '+37369336522',
     'email': 'Longfreshstroy@gmail.com',
     'priceRange': '€€',
-    'sameAs': ['https://www.facebook.com/share/1UYCUFG1Jv/'],
+    'hasMap': MAP_URL,
+    'geo': {'@type': 'GeoCoordinates', 'latitude': 46.999869, 'longitude': 28.8581766},
+    'sameAs': ['https://www.facebook.com/share/1UYCUFG1Jv/', MAP_URL],
     'areaServed': [
         {'@type': 'City', 'name': 'Chișinău'},
         {'@type': 'Country', 'name': 'Moldova'},
@@ -77,7 +84,15 @@ def base_graph(source, url):
     return graph
 
 
+def add_map_link(path):
+    source = path.read_text(encoding='utf-8')
+    if MAP_URL in source or FACEBOOK_LINK not in source:
+        return
+    path.write_text(source.replace(FACEBOOK_LINK, FACEBOOK_LINK + MAP_LINK), encoding='utf-8')
+
+
 def enrich(path):
+    add_map_link(path)
     source = path.read_text(encoding='utf-8')
     url = page_url(source)
     if not url or 'noindex' in meta(source, r'<meta name="robots" content="([^"]*)"'):
