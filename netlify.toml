@@ -220,11 +220,15 @@ for path in Path('.').rglob('index.html'):
 
 PY
 
+# Company, FAQ and breadcrumb structured data on every indexable page.
+python3 build/seo_schema.py
+
 # Google Analytics 4 on every page, including the pages generated above.
 python3 tools/analytics.py .
 
 # Publish only the site itself: no working notes, no source comments.
 rm -f README.md SEO-v9-changes.md
+rm -rf build
 TOOLS="$(mktemp -d)"
 npm install --silent --no-audit --no-fund --prefix "$TOOLS" terser@5.36.0 >/dev/null
 NODE_PATH="$TOOLS/node_modules" node - <<'JS'
