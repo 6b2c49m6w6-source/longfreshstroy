@@ -54,7 +54,7 @@ for lang in ('ru', 'ro'):
     home = Path(prefix.strip('/') + '/index.html' if ro else 'index.html')
     template = Path(prefix.lstrip('/') + 'services/capital/index.html').read_text(encoding='utf-8')
     homepage = home.read_text(encoding='utf-8')
-    title = 'Prețuri renovare apartamente în Chișinău | LONGFRESH STROY' if ro else 'Цены на ремонт квартир в Кишинёве | LONGFRESH STROY'
+    title = 'Prețuri reparație apartamente în Chișinău | LONGFRESH STROY' if ro else 'Цены на ремонт квартир в Кишинёве | LONGFRESH STROY'
     description = 'Tarife orientative pe m² pentru renovare cosmetică, capitală, după design și baie la cheie. Calculator de cost și deviz după măsurătoare.' if ro else 'Цены ремонта за квадратный метр: косметический, капитальный, дизайнерский ремонт и ванная под ключ. Калькулятор стоимости и смета после замера.'
     h1 = 'Cât costă renovarea unui apartament în Chișinău?' if ro else 'Цены на ремонт квартир в Кишинёве'
     navlabel = 'Prețuri' if ro else 'Стоимость'
