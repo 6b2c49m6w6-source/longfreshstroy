@@ -56,6 +56,7 @@ ARTICLES = {
             ('Сколько длится ремонт?', 'Косметический ремонт обычно занимает 2–4 недели, капитальный 2–4 месяца, ванная под ключ 3–4 недели.'),
         ],
         'link_text': 'Подробный разбор: сколько стоит ремонт квартиры в Кишинёве',
+        'footer_label': 'Сколько стоит ремонт', 'services': '/services/',
     },
     'ro': {
         'route': RO, 'alt': RU, 'prices': '/ro/prices/', 'home': '/ro/',
@@ -97,6 +98,7 @@ ARTICLES = {
             ('Cât durează o reparație?', 'Reparația cosmetică durează de regulă 2–4 săptămâni, cea capitală 2–4 luni, iar o baie la cheie 3–4 săptămâni.'),
         ],
         'link_text': 'Ghid detaliat: cât costă reparația unui apartament în Chișinău',
+        'footer_label': 'Cât costă reparația', 'services': '/ro/services/',
     },
 }
 
@@ -161,6 +163,45 @@ def build(lang, a):
         template_path.write_text(prices.replace(marker, link + marker, 1), encoding='utf-8')
 
 
+# Service pages where the cost guide is a natural next read (not the tile products page).
+GUIDE_SERVICES = ('cosmetic', 'capital', 'designer', 'bathroom', 'new-build', 'house')
+
+
+def add_site_links():
+    """Link the guides from the footer of every page in the same language and
+    from the service pages, so they are not reachable only from /prices/."""
+    footer_re = re.compile(r'(<div class="footer-nav">)(.*?)(</div>)', re.S)
+    changed = 0
+    for path in Path('.').rglob('*.html'):
+        if any(part.startswith('.') or part == 'node_modules' for part in path.parts):
+            continue
+        html = path.read_text(encoding='utf-8')
+        new = html
+        match = footer_re.search(new)
+        if match:
+            a = ARTICLES['ro' if 'href="/ro/' in match.group(2) else 'ru']
+            own_page = path.as_posix() == a['route'].lstrip('/') + 'index.html'
+            if not own_page and 'href="' + a['route'] + '"' not in match.group(2):
+                nav = match.group(2) + '<a href="' + a['route'] + '">' + escape(a['footer_label']) + '</a>'
+                new = new[:match.start(2)] + nav + new[match.end(2):]
+        for a in ARTICLES.values():
+            for slug in GUIDE_SERVICES:
+                if path.as_posix() != a['services'].lstrip('/') + slug + '/index.html':
+                    continue
+                link = '<p><a class="text-link" href="' + a['route'] + '">' + escape(a['link_text']) + '</a></p>'
+                marker = '<h2>' + escape(a['faq_title']) + '</h2>'
+                if link not in new:
+                    if marker not in new:
+                        raise ValueError('No FAQ heading on ' + str(path))
+                    new = new.replace(marker, link + marker, 1)
+        if new != html:
+            path.write_text(new, encoding='utf-8')
+            changed += 1
+    if changed < 15:
+        raise ValueError('Guide links added to only %d pages' % changed)
+    return changed
+
+
 def add_to_sitemap():
     sitemap = Path('sitemap.xml')
     xml = sitemap.read_text(encoding='utf-8')
@@ -179,4 +220,4 @@ if __name__ == '__main__':
     for lang, article in ARTICLES.items():
         build(lang, article)
     add_to_sitemap()
-    print('Articles generated:', RU, RO)
+    print('Articles generated:', RU, RO, '- linked from', add_site_links(), 'pages')
