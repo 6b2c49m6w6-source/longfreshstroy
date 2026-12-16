@@ -220,6 +220,9 @@ for path in Path('.').rglob('index.html'):
 
 PY
 
+# Guide pages (RU/RO) built from the pricing pages, before the markup step.
+python3 tools/articles.py
+
 # Company, FAQ and breadcrumb structured data on every indexable page.
 python3 build/seo_schema.py
 
