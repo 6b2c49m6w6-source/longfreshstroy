@@ -43,6 +43,7 @@ ARTICLES = {
                 'Сложность отделки: потолки в несколько уровней, крупноформатная плитка, скрытые двери.',
                 'Материалы: их выбираете вы, и они в цену работ не входят.',
                 'Точную смету составляем после замера и фиксируем в договоре вместе с перечнем работ и сроками.',
+                ('Заложите в бюджет и финальную уборку от строительной пыли. Её можно заказать у клининговой компании: ', 'уборка после ремонта в Кишинёве', 'https://oxycleaning.md/ru/post-renovation-cleaning-chisinau.html'),
             ], None),
             ('Как сэкономить без потери качества', [
                 'Сразу определитесь с видом ремонта: переход с косметического на капитальный в процессе стоит дороже, чем капитальный с самого начала.',
@@ -85,6 +86,7 @@ ARTICLES = {
                 'Complexitatea finisajelor: tavane pe mai multe niveluri, plăci de format mare, uși ascunse.',
                 'Materialele: le alegeți dumneavoastră și nu sunt incluse în prețul manoperei.',
                 'Devizul exact îl facem după măsurătoare și îl fixăm în contract, împreună cu lista lucrărilor și termenele.',
+                ('Includeți în buget și curățenia finală de praful de construcție. O puteți comanda la o firmă specializată: ', 'curățenie după reparație în Chișinău', 'https://oxycleaning.md/post-renovation-cleaning-chisinau.html'),
             ], None),
             ('Cum economisiți fără să pierdeți din calitate', [
                 'Alegeți tipul reparației de la început: trecerea de la cosmetică la capitală pe parcurs costă mai mult decât o reparație capitală planificată.',
@@ -109,6 +111,14 @@ STYLE = ('<style>.article-body{max-width:820px;line-height:1.8}.article-body h2{
          '@media(max-width:760px){.article-table{font-size:13px}.article-table th,.article-table td{padding:8px}}</style>')
 
 
+def item(p):
+    # A tuple is (text, link text, url): the item ends with a link to another site.
+    if isinstance(p, str):
+        return escape(p)
+    text, label, url = p
+    return escape(text) + '<a style="color:#8a4f12;text-decoration:underline" href="' + escape(url, quote=True) + '">' + escape(label) + '</a>.'
+
+
 def body(a):
     out = '<p><strong>' + escape(a['intro']) + '</strong></p>'
     for heading, paragraphs, table in a['sections']:
@@ -119,7 +129,7 @@ def body(a):
                     + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join('<td>' + escape(c) + '</td>' for c in r) + '</tr>' for r in rows)
                     + '</tbody></table></div>')
         if paragraphs:
-            out += '<ul>' + ''.join('<li>' + escape(p) + '</li>' for p in paragraphs) + '</ul>'
+            out += '<ul>' + ''.join('<li>' + item(p) + '</li>' for p in paragraphs) + '</ul>'
     out += '<p><a class="text-link" href="' + a['prices'] + '">' + escape(a['prices_label']) + '</a></p>'
     return out
 
